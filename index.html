@@ -26,7 +26,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/main.css?v=20261116-1">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261130-1">
 
   <script type="application/ld+json">
   {
@@ -290,11 +290,19 @@
         <div class="game__head">
           <p class="status game__status">In development</p>
           <h2 class="h2 h2--sm" id="game-title">Practise Everest before you climb it.</h2>
-          <p class="lead">A realistic 2D browser game about climbing Everest by the South route. It is meant as a trainer: what you learn should carry over to a real climb and help prevent deaths caused by mistakes and inexperience.</p>
+          <p class="lead">A realistic 3D browser game about climbing Everest by the South route, played through the climber’s own eyes. It is meant as a trainer: what you learn should carry over to a real climb and help prevent deaths caused by mistakes and inexperience.</p>
         </div>
-        <div class="game__scene" data-everest role="img" aria-label="Animation: before dawn high on Everest, a climber in a red down suit and an oxygen mask moves up a snow ridge on a fixed rope, one slow rest step at a time, his headlamp lighting the snow ahead. Wind blows snow off the ridge; other climbers’ headlamps climb the summit pyramid ahead.">
-          <canvas aria-hidden="true"></canvas>
-        </div>
+        <figure class="game__scene">
+          <picture>
+            <source type="image/avif" srcset="assets/img/everest-3d.avif">
+            <source type="image/webp" srcset="assets/img/everest-3d.webp">
+            <img src="assets/img/everest-3d.jpg" width="1120" height="1000" alt="The game in 3D: in the Khumbu Icefall, a climber in a red jacket stands at an aluminium ladder laid across a deep blue crevasse, beside the fixed rope, and a Sherpa waits on the far side among ice towers." loading="lazy" decoding="async">
+          </picture>
+          <video class="game__video" data-game-video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true">
+            <source src="assets/video/everest-3d.mp4" type="video/mp4">
+          </video>
+          <figcaption class="game__caption">In the game: the Khumbu Icefall</figcaption>
+        </figure>
         <dl class="game__facts">
           <div class="game__fact">
             <dt>Co-op for 2 to 4</dt>
@@ -525,6 +533,23 @@
             </div>
           </article>
         </div>
+
+        <section class="reading" aria-labelledby="reading-title">
+          <h3 class="h3" id="reading-title">Reading now</h3>
+          <article class="cert cert--feature book">
+            <div class="book__art" aria-hidden="true">
+              <svg class="book" viewBox="0 0 40 40" focusable="false"><path class="book__page" d="M20 12.5c-3.4-2.6-8-3.6-13-2.8v19.6c5-.8 9.6.2 13 2.8"/><path class="book__page" d="M20 12.5c3.4-2.6 8-3.6 13-2.8v19.6c-5-.8-9.6.2-13 2.8"/><path class="book__lines" d="M10.5 15.2c2.5-.3 4.8 0 6.6.8M10.5 19.4c2.5-.3 4.8 0 6.6.8M10.5 23.6c2.5-.3 4.8 0 6.6.8M23 16c1.8-.8 4.1-1.1 6.6-.8M23 20.2c1.8-.8 4.1-1.1 6.6-.8M23 24.4c1.8-.8 4.1-1.1 6.6-.8"/></svg>
+            </div>
+            <div>
+              <h4 class="cert__title">AI Engineering</h4>
+              <p class="cert__text">Building Applications with Foundation Models, by Chip Huyen.</p>
+              <p class="cert__id small">O’Reilly, 2025</p>
+              <div class="actions">
+                <a class="more" href="https://www.oreilly.com/library/view/ai-engineering/9781098166298/" rel="noopener">About the book</a>
+              </div>
+            </div>
+          </article>
+        </section>
       </div>
     </section>
 
@@ -553,7 +578,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=20261101-12" defer></script>
-  <script src="assets/js/everest.js?v=20261116-1" defer></script>
+  <script src="assets/js/main.js?v=20261130-1" defer></script>
 </body>
 </html>
