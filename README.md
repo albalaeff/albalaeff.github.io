@@ -49,7 +49,8 @@ to `main` through the GitHub API, and Pages publishes it about a minute later.
   *Contents: Read and write*. The sign-in screen links to a pre-filled token form. The token
   stays in that browser's local storage; *Sign out* removes it.
 - **What can be edited:** every piece of text in `index.html`, `work/personal-exchange-bot.html`
-  and `404.html` (bold, italic, links, line breaks), photos and their `alt` text. Not editable
+  and `404.html` (bold, italic, links, line breaks), photos and their `alt` text, and the
+  book's picture in “Reading now” (see Updating). Not editable
   here: the animated phone demo (its script lives in `assets/js/main.js`), the Everest
   video in “In development” (`assets/video/`), `<head>` tags, layout and styles. The still
   under that video is editable like any photo, but it is the video's first frame: replace both
@@ -89,8 +90,13 @@ to `main` through the GitHub API, and Pages publishes it about a minute later.
   the video plays and kept with reduced motion or Save-Data. The video loads only once the scene
   is on screen, pauses off screen, and the button in its corner pauses it. A new video needs a
   new first frame too, under a new file name or a new `?v=`.
-- **Reading now:** the book card under the certificates (`.reading` in `index.html`). Change
-  its title, author line and link there, or remove the whole `<section class="reading">`.
+- **Reading now:** the book card under the certificates (`.reading` in `index.html`). Its title,
+  author line, link and picture change in the site editor (click the picture to put a photo of
+  the book or its cover there) or in `index.html`; remove the whole `<section class="reading">`
+  to hide it. Until a photo is chosen the picture is the open-book drawing
+  `assets/img/book-icon.svg`, which the CSS puts on a tinted tile
+  (`.book__art img[src*="book-icon.svg"]`); a photo shows whole, like the certificate previews.
+  To bring the drawing back, point the `<img>` at that file again (`width="40" height="40"`, `alt=""`).
 - **Certificates:** each card in `#certificates` has a preview image (JPEG + WebP in
   `assets/img/`) that opens the certificate PDF in `assets/docs/`, plus a verification link.
   ISTQB: CaSQB's PDF, verified in the ISTQB register. GitHub Foundations: the certificate cut
