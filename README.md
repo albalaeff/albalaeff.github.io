@@ -73,8 +73,11 @@ to `main` through the GitHub API, and Pages publishes it about a minute later.
 ## Updating
 
 - **CV:** `assets/docs/Aleksandr-Balaev-CV.pdf` (one page, A4, built from HTML with
-  Chromium). Replace the file to update it, then bump the `?v=` on the CV links in
-  `index.html` and `work/personal-exchange-bot.html` so browsers fetch the new copy.
+  Chromium). Its source is `assets/docs/cv.html` (Inter and the phone portrait from
+  `assets/`; `noindex`): edit it, open it in Chrome and print to PDF with no margins and
+  background graphics on (the page sets A4 itself), check it is still one page, and replace the
+  PDF. Then bump the `?v=` on the CV links in `index.html` and `work/personal-exchange-bot.html`
+  so browsers fetch the new copy.
 - **After changing CSS or JS:** bump the `?v=` number in the `main.css` and `main.js` links
   of every page (`index.html`, `work/personal-exchange-bot.html`, `404.html`). GitHub Pages
   caches files for about 10 minutes, and the new number makes browsers load the fresh version.
