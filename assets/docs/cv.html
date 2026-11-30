@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Aleksandr Balaev, Junior AI Engineer, CV</title>
+  <meta name="author" content="Aleksandr Balaev">
+  <meta name="description" content="CV">
+  <meta name="keywords" content="AI engineer, Claude Code, Python, QA, ISTQB, Slovakia">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <!-- The source of Aleksandr-Balaev-CV.pdf: one A4 page, printed by Chromium (README → Updating → CV). -->
+  <style>
+    @font-face {
+      font-family: "InterVariable";
+      src: url("../fonts/inter-var-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    :root {
+      --ink: #1d1d1f;
+      --muted: #6e6e73;
+      --link: #0066cc;
+      --rule: #d2d2d7;
+      --tint: #f5f5f7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+    }
+
+    body {
+      color: var(--ink);
+      font-family: "InterVariable", sans-serif;
+      font-size: 8.9pt;
+      line-height: 12pt;
+      font-synthesis: none;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    h1,
+    h2,
+    h3,
+    p,
+    ul {
+      margin: 0;
+      padding: 0;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 28pt 14mm 0;
+      overflow: hidden;
+    }
+
+    /* Header: name, role, links, place; the photo on the right */
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 13pt;
+      border-bottom: 0.8pt solid var(--rule);
+    }
+
+    h1 {
+      font-size: 26pt;
+      line-height: 31pt;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .role {
+      margin-top: 2pt;
+      color: var(--muted);
+      font-size: 12pt;
+      line-height: 16pt;
+      font-weight: 600;
+    }
+
+    .links {
+      margin-top: 6pt;
+      line-height: 13.5pt;
+    }
+
+    .links a + a {
+      margin-left: 12.4pt;
+    }
+
+    .where {
+      margin-top: 1.5pt;
+      color: var(--muted);
+      font-size: 8.7pt;
+    }
+
+    .photo {
+      flex: none;
+      width: 85.5pt;
+      height: 85.5pt;
+      margin-top: 4pt;
+      border-radius: 11pt;
+      object-fit: cover;
+    }
+
+    .summary {
+      margin-top: 6.8pt;
+      font-size: 9.4pt;
+      line-height: 13.3pt;
+    }
+
+    .cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 162pt;
+      gap: 25.5pt;
+      margin-top: 10.5pt;
+    }
+
+    section + section {
+      margin-top: 12.3pt;
+    }
+
+    h2 {
+      padding-bottom: 7pt;
+      border-bottom: 0.8pt solid var(--rule);
+      font-size: 11pt;
+      line-height: 14pt;
+      font-weight: 600;
+    }
+
+    /* Left column: projects and jobs */
+    .entry {
+      margin-top: 6.7pt;
+    }
+
+    .entry + .entry {
+      margin-top: 10.6pt;
+    }
+
+    .entry__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10pt;
+    }
+
+    h3 {
+      font-size: 9.4pt;
+      line-height: 13pt;
+      font-weight: 600;
+    }
+
+    .date {
+      flex: none;
+      color: var(--muted);
+      font-size: 8.5pt;
+    }
+
+    .sub {
+      margin-top: 2.3pt;
+      color: var(--muted);
+    }
+
+    .entry__text {
+      margin-top: 3pt;
+    }
+
+    .tech {
+      margin-top: 2.2pt;
+      color: var(--muted);
+      font-size: 8.5pt;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 4.9pt;
+      padding: 6pt 9pt 5pt;
+      border-radius: 7pt;
+      background: var(--tint);
+    }
+
+    .stats b {
+      display: block;
+      font-size: 12pt;
+      line-height: 13.8pt;
+      font-weight: 600;
+    }
+
+    .stats span {
+      display: block;
+      color: var(--muted);
+      font-size: 7.4pt;
+      line-height: 9pt;
+    }
+
+    .points {
+      margin-top: 5.3pt;
+      list-style: none;
+    }
+
+    .points li {
+      position: relative;
+      padding-left: 9pt;
+    }
+
+    .points li + li {
+      margin-top: 1.5pt;
+    }
+
+    .points li::before {
+      content: "";
+      position: absolute;
+      top: 5pt;
+      left: 1.6pt;
+      width: 3pt;
+      height: 3pt;
+      border-radius: 50%;
+      background: var(--link);
+    }
+
+    .points b {
+      font-weight: 600;
+    }
+
+    /* Right column: skills, certificates, school, languages */
+    .group {
+      margin-top: 5.2pt;
+    }
+
+    .group + .group {
+      margin-top: 5.7pt;
+    }
+
+    .group h3,
+    .cert h3,
+    .school h3 {
+      font-size: 9pt;
+      line-height: 12pt;
+    }
+
+    .group p {
+      margin-top: 1.5pt;
+    }
+
+    .cert,
+    .school {
+      margin-top: 5.2pt;
+    }
+
+    .cert + .cert {
+      margin-top: 6.5pt;
+    }
+
+    .cert p,
+    .school p {
+      color: var(--muted);
+      font-size: 8.7pt;
+    }
+
+    .langs {
+      margin: 5.2pt 0 0;
+    }
+
+    .langs div {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .langs div + div {
+      margin-top: 3pt;
+    }
+
+    .langs dt {
+      font-weight: 600;
+    }
+
+    .langs dd {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    @media screen {
+      body {
+        background: #e8e8ed;
+      }
+
+      .page {
+        margin: 24px auto;
+        background: #fff;
+        box-shadow: 0 2px 18px rgba(0, 0, 0, 0.12);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="head">
+      <div>
+        <h1>Aleksandr Balaev</h1>
+        <p class="role">Junior AI Engineer</p>
+        <p class="links">
+          <a href="https://albalaeff.eu/">albalaeff.eu</a><a href="https://t.me/albalaeff">Telegram @albalaeff</a><a href="tel:+421950704527">+421 950 704 527</a><a href="mailto:alexalbalaeff@gmail.com">alexalbalaeff@gmail.com</a><br>
+          <a href="https://www.linkedin.com/in/albalaeff">linkedin.com/in/albalaeff</a><a href="https://github.com/albalaeff">github.com/albalaeff</a>
+        </p>
+        <p class="where">Nitra, Slovakia. Open to roles in Bratislava or remote.</p>
+      </div>
+      <img class="photo" src="../img/portrait-phone.jpg" alt="Aleksandr Balaev">
+    </header>
+
+    <p class="summary">Junior AI engineer who builds software with AI agents and makes sure it works. I co-built Personal Exchange Bot with Claude Code agents: a production Telegram service that helps Russians abroad exchange rubles person to person. My background is in testing: ISTQB-certified, with hands-on QA work on uTest.</p>
+
+    <div class="cols">
+      <main>
+        <section>
+          <h2>Projects</h2>
+
+          <article class="entry">
+            <div class="entry__head">
+              <h3>Personal Exchange Bot</h3>
+              <span class="date">Sep 2026 – present</span>
+            </div>
+            <p class="sub">Co-developer in a team of two. Live: <a href="https://t.me/pfxybot">t.me/pfxybot</a>. Case study: <a href="https://albalaeff.eu/work/personal-exchange-bot.html">albalaeff.eu</a>. Private repository, demo on request.</p>
+            <p class="entry__text">Replaces scam-ridden ruble exchange chats with structured offers, rate comparison, account checks and ratings.</p>
+            <p class="tech">Python 3.14, aiogram 3, PostgreSQL, FastAPI, Docker, GitHub Actions</p>
+            <div class="stats">
+              <div><b>4,808</b><span>automated tests</span></div>
+              <div><b>173</b><span>screens</span></div>
+              <div><b>327</b><span>merged PRs</span></div>
+              <div><b>153 of 365</b><span>commits are mine</span></div>
+            </div>
+            <ul class="points">
+              <li><b>Version one in two days.</b> Built the first working version end to end from the spec, from the database and deals to a FastAPI admin with two-factor login, Docker and tests.</li>
+              <li><b>Issue-driven AI agents.</b> One headless Claude Code agent per GitHub issue, each in its own git worktree. I built their tooling: environment checks, a screen map, automatic session handoff.</li>
+              <li><b>Quality and safety.</b> Test infrastructure and end-to-end tests; CI runs ruff, mypy, pytest and gitleaks. Account checks against spam databases and a risk score with moderator alerts.</li>
+            </ul>
+          </article>
+
+          <article class="entry">
+            <div class="entry__head">
+              <h3>Everest: South Route – Climbing Simulator</h3>
+              <span class="date">Nov 2026 – present</span>
+            </div>
+            <p class="sub">Personal project, in development. Preview: <a href="https://albalaeff.eu/#game">albalaeff.eu</a>.</p>
+            <p class="entry__text">A realistic 3D browser game about climbing Everest by the South route, played in first person and designed as a trainer that helps prevent deaths caused by mistakes and inexperience. Online co-op for 2–4 players with Sherpa NPCs, scenarios built on real accidents, one realistic difficulty with a full tutorial. Free, in English and Russian.</p>
+            <p class="tech">TypeScript, three.js, Vite, Cloudflare Workers, Playwright, GitHub Actions</p>
+          </article>
+        </section>
+
+        <section>
+          <h2>Experience</h2>
+
+          <article class="entry">
+            <div class="entry__head">
+              <h3>QA Crowdtester (freelance)</h3>
+              <span class="date">Jun 2026 – present</span>
+            </div>
+            <p class="sub">uTest, crowdtesting platform, remote</p>
+            <ul class="points">
+              <li>Exploratory and functional testing of web and mobile apps for real clients</li>
+              <li>Reproducible bug reports with clear steps and expected results</li>
+              <li>Logs and HTTP traffic analysed in Fiddler and Charles Proxy</li>
+            </ul>
+          </article>
+
+          <article class="entry">
+            <div class="entry__head">
+              <h3>Gaming Club Administrator</h3>
+              <span class="date">May 2021 – Jan 2023</span>
+            </div>
+            <p class="sub">Colizeum, Moscow</p>
+            <ul class="points">
+              <li>Technical support for customers</li>
+              <li>Maintenance of gaming workstations and software</li>
+              <li>Technical setup for CS:GO and Dota 2 tournaments</li>
+            </ul>
+          </article>
+        </section>
+      </main>
+
+      <aside>
+        <section>
+          <h2>Skills</h2>
+          <div class="group">
+            <h3>AI engineering</h3>
+            <p>Claude Code, agentic engineering, AI agent orchestration, tooling and handoff for agent sessions</p>
+          </div>
+          <div class="group">
+            <h3>Shipped with</h3>
+            <p>Python, aiogram 3, FastAPI, PostgreSQL, SQLAlchemy</p>
+          </div>
+          <div class="group">
+            <h3>Quality</h3>
+            <p>pytest, Hypothesis, ruff, mypy, gitleaks, exploratory and functional testing, bug reporting, Fiddler, Charles Proxy, Jira</p>
+          </div>
+          <div class="group">
+            <h3>Learning now</h3>
+            <p>Python, SQL, API testing</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Certification</h2>
+          <div class="cert">
+            <h3>ISTQB Certified Tester, Foundation Level v4.0</h3>
+            <p>CaSQB, September 2026<br>No. CTFL4-2026-02382-CASQB</p>
+          </div>
+          <div class="cert">
+            <h3>GitHub Foundations (GH-900)</h3>
+            <p>Microsoft, November 2026</p>
+          </div>
+          <div class="cert">
+            <h3>Python Programming Fundamentals</h3>
+            <p>DataCamp skill track, November 2026</p>
+          </div>
+          <div class="cert">
+            <h3>Learning Jira (Cloud Edition)</h3>
+            <p>Course: boards, JQL search</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Education</h2>
+          <div class="school">
+            <h3>Bachelor’s degree, English Studies</h3>
+            <p>Constantine the Philosopher University in Nitra, Faculty of Arts<br>Sep 2023 – 2027 (expected)<br>Advanced English communication, text analysis, research, public speaking</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Languages</h2>
+          <dl class="langs">
+            <div><dt>English</dt><dd>B2</dd></div>
+            <div><dt>Russian</dt><dd>Native</dd></div>
+            <div><dt>Slovak</dt><dd>B1, full understanding</dd></div>
+          </dl>
+        </section>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>
