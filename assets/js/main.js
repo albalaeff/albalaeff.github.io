@@ -262,6 +262,70 @@
     reduceMotion.addEventListener?.("change", kick);
   }
 
+  /* ---------- Everest game footage: plays only while on screen ----------
+     The still under the video is its first frame. The video loads and plays
+     once the scene is on screen, and pauses off screen and in a hidden tab.
+     With reduced motion or Save-Data it waits for the button. */
+  const footage = document.querySelector("[data-game-video]");
+  const footageScene = footage?.closest(".game__scene");
+  if (footage && footageScene && "IntersectionObserver" in window) {
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "game__toggle";
+    toggle.innerHTML =
+      '<svg class="game__play" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3.5 1.6v10.8a.8.8 0 0 0 1.2.7l8.6-5.4a.8.8 0 0 0 0-1.4L4.7.9a.8.8 0 0 0-1.2.7z"/></svg>' +
+      '<svg class="game__pause" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><rect x="2.5" y="1.5" width="3.2" height="11" rx="1"/><rect x="8.3" y="1.5" width="3.2" height="11" rx="1"/></svg>';
+    footageScene.appendChild(toggle);
+
+    const saveData = navigator.connection?.saveData === true;
+    let held = reduceMotion.matches || saveData; // paused by the visitor, or waiting for them
+    let onScreen = false;
+
+    const label = () => {
+      const playing = !footage.paused;
+      toggle.classList.toggle("is-playing", playing);
+      toggle.setAttribute("aria-label", playing ? "Pause the game footage" : "Play the game footage");
+    };
+    const sync = () => {
+      if (onScreen && !held && !document.hidden) {
+        // Blocked autoplay (Low Power Mode, for one) leaves the still and the play button.
+        footage.play().catch(() => {
+          held = true;
+          footage.pause();
+          label();
+        });
+      } else if (!footage.paused) {
+        footage.pause();
+      }
+    };
+
+    // A video that fails to load leaves the still, with no button.
+    footage.querySelector("source:last-of-type")?.addEventListener("error", () => {
+      held = true;
+      toggle.remove();
+    });
+    footage.addEventListener("playing", () => footage.classList.add("is-shown"));
+    footage.addEventListener("play", label);
+    footage.addEventListener("pause", label);
+    toggle.addEventListener("click", () => {
+      held = !footage.paused;
+      if (held) footage.pause();
+      else sync();
+    });
+    new IntersectionObserver((entries) => {
+      for (const e of entries) onScreen = e.intersectionRatio >= 0.25;
+      sync();
+    }, { threshold: [0, 0.25] }).observe(footageScene);
+    document.addEventListener("visibilitychange", sync);
+    reduceMotion.addEventListener?.("change", () => {
+      if (reduceMotion.matches) {
+        held = true;
+        sync();
+      }
+    });
+    label();
+  }
+
   /* ---------- Bot demo in the phone: a detailed walkthrough that loops ---------- */
   const chat = document.querySelector("[data-demo]");
   if (!chat) return;

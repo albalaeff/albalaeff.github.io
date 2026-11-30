@@ -1598,6 +1598,41 @@ button {
   background: #ff9f0a;
 }
 
+/* Reading now: the book under the certificates, on a card of the same kind */
+.reading {
+  margin-top: 72px;
+}
+
+.reading .cert {
+  margin-top: 24px;
+}
+
+.book__art {
+  display: grid;
+  place-items: center;
+  width: 140px;
+  aspect-ratio: 1;
+  border-radius: var(--radius-m);
+  background: color-mix(in srgb, var(--link) 9%, var(--card));
+}
+
+.book__art .book {
+  width: 62%;
+  height: auto;
+}
+
+@media (prefers-color-scheme: light) {
+  .book__art .book__page {
+    fill: #fff;
+  }
+}
+
+@media (min-width: 760px) {
+  .book__art {
+    width: 220px;
+  }
+}
+
 /* ---------- Contact ---------- */
 .contact {
   text-align: center;
@@ -3568,8 +3603,9 @@ main:has(> .section--mist:last-child) + .footer {
 }
 
 /* ---------- Home: In development, the Everest game ----------
-   Text and facts on the left, the animated ridge scene (assets/js/everest.js)
-   on the right; on narrower screens the scene sits between the text and the facts. */
+   Text and facts on the left, footage from the 3D game on the right; on narrower
+   screens it sits between the text and the facts. The still is the video's first
+   frame: it shows until the video plays, and stays with reduced motion. */
 .game__grid {
   display: grid;
   gap: 44px;
@@ -3604,20 +3640,87 @@ main:has(> .section--mist:last-child) + .footer {
   aspect-ratio: 1 / 1.04;
   overflow: hidden;
   border-radius: var(--radius-l);
-  /* until the script paints: the same sky, as a gradient */
-  background:
-    radial-gradient(90% 22% at 20% 58.5%, rgba(255, 168, 112, 0.55), transparent 70%),
-    linear-gradient(#02040c, #0c1736 45%, #363160 58.5%, #2f2d5a 60%, #141734 75%, #0b0e21);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  background: #cbd5df; /* the snow's tone, until the still loads */
   isolation: isolate;
 }
 
-.game__scene canvas {
+.game__scene img,
+.game__video {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+}
+
+/* Over the still from its first frame on, which is the same picture */
+.game__video {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.game__video.is-shown {
+  opacity: 1;
+}
+
+.game__caption,
+.game__toggle {
+  position: absolute;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.42);
+  color: #fff;
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
+}
+
+.game__caption {
+  bottom: 21px;
+  left: 14px;
+  max-width: calc(100% - 86px);
+  padding: 6px 12px;
+  border-radius: 980px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.game__toggle {
+  bottom: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.game__toggle:hover {
+  background: rgba(0, 0, 0, 0.58);
+}
+
+.game__toggle:focus-visible {
+  border-radius: 50%;
+}
+
+.game__toggle svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.game__toggle .game__pause,
+.game__toggle.is-playing .game__play {
+  display: none;
+}
+
+.game__toggle.is-playing .game__pause {
+  display: block;
 }
 
 .game__facts {
@@ -3682,14 +3785,4 @@ main:has(> .section--mist:last-child) + .footer {
     grid-area: facts;
     align-self: end;
   }
-}
-
-/* soft vignette over the scene (cheaper here than in the canvas) */
-.game__scene::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(120% 110% at 42% 46%, transparent 45%, rgba(0, 0, 8, 0.4));
-  pointer-events: none;
 }
