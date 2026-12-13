@@ -1151,23 +1151,8 @@ button {
   overflow: visible; /* the living Claude spark's rays may reach past the box */
 }
 
-.book__page {
-  fill: #e6effc;
-  stroke: #2f6fd8;
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-}
-
-.book__lines {
-  fill: none;
-  stroke: #2f6fd8;
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  opacity: 0.55;
-}
-
 /* Original tile icons: a tinted shape with an outline, one colour per group
-   (blue like the book; LLM systems indigo; Quality green). Tiles stay white in dark mode. */
+   (Code and tools blue, LLM systems indigo, Quality green). Tiles stay white in dark mode. */
 .glyph {
   --g: #2f6fd8;
   --g-fill: #e6effc;
@@ -1340,7 +1325,7 @@ button {
   transform: scaleX(0.55);
 }
 
-/* Logo chips: LLM systems, Code and tools, Quality, Learning now */
+/* Logo chips: LLM systems, Code and tools, Quality */
 .techs {
   display: flex;
   flex-wrap: wrap;
@@ -1421,13 +1406,13 @@ button {
 
 .tech__logo--api svg {
   fill: none;
-  stroke: var(--graphite);
+  stroke: var(--ic);
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-/* LLM systems chips in indigo, QA testing in green: tinted shapes with an outline */
+/* LLM systems chips in indigo, Quality chips in green: tinted shapes with an outline */
 .tech__logo--prompt,
 .tech__logo--rag,
 .tech__logo--vector,
@@ -1437,7 +1422,8 @@ button {
   --ic-soft: #b8b5ef;
 }
 
-.tech__logo--qa {
+.tech__logo--qa,
+.tech__logo--api {
   --ic: #248a3d;
   --ic-fill: #e6f4e9;
 }
@@ -1452,7 +1438,8 @@ button {
     --ic-soft: #57559f;
   }
 
-  .tech__logo--qa {
+  .tech__logo--qa,
+  .tech__logo--api {
     --ic: #30d158;
     --ic-fill: #183a22;
   }
@@ -1897,13 +1884,14 @@ button {
   background: #ff9f0a;
 }
 
-/* Reading now: the book under the certificates, on a card of the same kind */
+/* Reading now: the book under the certificates, on a card of the same kind,
+   with a heading as big as "Certificates" and the same rhythm as the section's start */
 .reading {
-  margin-top: 72px;
+  margin-top: var(--section-pad);
 }
 
 .reading .cert {
-  margin-top: 24px;
+  margin-top: 56px;
 }
 
 /* The book's picture: a photo of the book chosen in the site editor (/admin/),
