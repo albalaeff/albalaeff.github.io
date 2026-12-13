@@ -1151,19 +1151,44 @@ button {
   overflow: visible; /* the living Claude spark's rays may reach past the box */
 }
 
-.book__page {
-  fill: #e6effc;
-  stroke: #2f6fd8;
+/* Original tile icons: a tinted shape with an outline, one colour per group
+   (Code and tools blue, LLM systems indigo, Quality green). Tiles stay white in dark mode. */
+.glyph {
+  --g: #2f6fd8;
+  --g-fill: #e6effc;
+}
+
+.glyph--llm {
+  --g: #5856d6;
+  --g-fill: #ecebfb;
+}
+
+.glyph--ok {
+  --g: #248a3d;
+  --g-fill: #e6f4e9;
+}
+
+.glyph__fill {
+  fill: var(--g-fill);
+  stroke: var(--g);
   stroke-width: 1.6;
   stroke-linejoin: round;
 }
 
-.book__lines {
+.glyph__line {
   fill: none;
-  stroke: #2f6fd8;
-  stroke-width: 1.4;
+  stroke: var(--g);
+  stroke-width: 1.6;
   stroke-linecap: round;
-  opacity: 0.55;
+  stroke-linejoin: round;
+}
+
+.glyph__line--bold {
+  stroke-width: 2.1;
+}
+
+.glyph__solid {
+  fill: var(--g);
 }
 
 .skillset dt {
@@ -1175,6 +1200,11 @@ button {
   max-width: 40em;
   margin-top: 2px;
   color: var(--graphite);
+}
+
+/* Chip rows aren't running text: let them use the whole line */
+.skillset dd:has(> .techs) {
+  max-width: none;
 }
 
 /* AI engineering: Claude hands issues to Claude Code agents and gets results back */
@@ -1295,7 +1325,7 @@ button {
   transform: scaleX(0.55);
 }
 
-/* Learning now: logo chips */
+/* Logo chips: LLM systems, Code and tools, Quality */
 .techs {
   display: flex;
   flex-wrap: wrap;
@@ -1331,6 +1361,25 @@ button {
   overflow: visible;
 }
 
+/* The narrowest phones: smaller chips, so the longest names stay on one line */
+@media (max-width: 359.98px) {
+  .tech {
+    gap: 8px;
+    padding: 6px 14px 6px 6px;
+    font-size: 0.875rem;
+  }
+
+  .tech__logo {
+    width: 28px;
+    height: 28px;
+  }
+
+  .tech__logo svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+
 .tech__logo--sql {
   --db: #2f6fd8;
   --db-fill: #e6effc;
@@ -1357,10 +1406,167 @@ button {
 
 .tech__logo--api svg {
   fill: none;
-  stroke: var(--graphite);
+  stroke: var(--ic);
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* LLM systems chips in indigo, Quality chips in green: tinted shapes with an outline */
+.tech__logo--prompt,
+.tech__logo--rag,
+.tech__logo--vector,
+.tech__logo--ops {
+  --ic: #5856d6;
+  --ic-fill: #ecebfb;
+  --ic-soft: #b8b5ef;
+}
+
+.tech__logo--qa,
+.tech__logo--api {
+  --ic: #248a3d;
+  --ic-fill: #e6f4e9;
+}
+
+@media (prefers-color-scheme: dark) {
+  .tech__logo--prompt,
+  .tech__logo--rag,
+  .tech__logo--vector,
+  .tech__logo--ops {
+    --ic: #8e8cf6;
+    --ic-fill: #2a2950;
+    --ic-soft: #57559f;
+  }
+
+  .tech__logo--qa,
+  .tech__logo--api {
+    --ic: #30d158;
+    --ic-fill: #183a22;
+  }
+}
+
+/* Notion's mark is heavier than the line icons */
+.tech__logo--notion svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 359.98px) {
+  .tech__logo--notion svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Prompt engineering: a message being typed */
+.pe__bubble,
+.rag__page,
+.qa__lens {
+  fill: var(--ic-fill);
+  stroke: var(--ic);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.pe__text,
+.pe__caret,
+.rag__fold,
+.rag__line,
+.vec__edge,
+.qa__check {
+  fill: none;
+  stroke: var(--ic);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pe__text {
+  stroke-width: 1.6;
+}
+
+/* Drawn with a dash as long as the line, so it can grow from its start */
+.pe__text--typing,
+.vec__edge,
+.qa__check {
+  stroke-dasharray: 1 1;
+}
+
+/* RAG: the document is read, then the answer sparkles */
+.rag__line {
+  stroke-width: 1.6;
+  opacity: 0.45;
+}
+
+.rag__spark {
+  fill: var(--ic);
+  stroke: var(--raised); /* a gap where it overlaps the page */
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Vector databases: the query's nearest neighbours */
+.vec__dot {
+  fill: var(--ic-soft);
+}
+
+.vec__near {
+  fill: var(--ic);
+}
+
+.vec__edge {
+  stroke-width: 1.3;
+}
+
+.vec__query {
+  fill: var(--raised);
+  stroke: var(--ic);
+  stroke-width: 1.8;
+}
+
+.vec__ping {
+  fill: none;
+  stroke: var(--ic);
+  stroke-width: 1;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* LLMOps: a loop that keeps running */
+.ops__track,
+.ops__run {
+  fill: none;
+  stroke-width: 2.4;
+}
+
+.ops__track {
+  stroke: var(--ic-soft);
+}
+
+.ops__run {
+  stroke: var(--ic);
+  stroke-linecap: round;
+  stroke-dasharray: 18 82;
+}
+
+/* QA testing: the magnifier finds that it works */
+.qa__lens {
+  stroke-width: 1.6;
+}
+
+.qa__handle {
+  fill: none;
+  stroke: var(--ic);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.qa__check {
+  stroke-width: 1.8;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1400,6 +1606,26 @@ button {
 
   .api__out { animation: api-out 2.4s ease-in-out infinite; }
   .api__in { animation: api-in 2.4s ease-in-out infinite; }
+
+  .pe__text--typing { animation: pe-type 3.2s ease-in-out infinite; }
+  .pe__caret { animation: pe-caret 3.2s ease-in-out infinite, pe-blink 0.8s steps(1) infinite; }
+
+  .rag__line { animation: rag-read 3.2s ease-in-out infinite; }
+  .rag__line--2 { animation-delay: 0.25s; }
+  .rag__line--3 { animation-delay: 0.5s; }
+  .rag__spark { animation: rag-spark 3.2s ease-in-out infinite; }
+
+  .vec__ping { animation: vec-ping 3.2s ease-out infinite; }
+  .vec__edge { animation: vec-edge 3.2s ease-in-out infinite backwards; }
+  .vec__near { animation: vec-near 3.2s ease-in-out infinite backwards; }
+  .vec__edge--2,
+  .vec__near--2 { animation-delay: 0.2s; }
+  .vec__edge--3,
+  .vec__near--3 { animation-delay: 0.4s; }
+
+  .ops__run { animation: ops-run 3.2s linear infinite; }
+
+  .qa__check { animation: qa-check 3.2s ease-in-out infinite; }
 
   /* Decorative motion stops while off screen (class set in main.js) */
   [data-anim].is-offscreen,
@@ -1481,6 +1707,66 @@ button {
 @keyframes api-in {
   0%, 100% { transform: translateX(1px); }
   50% { transform: translateX(-1.5px); }
+}
+
+/* Prompt: the second line is typed, the caret moves with it and blinks */
+@keyframes pe-type {
+  0%, 8% { stroke-dashoffset: 1; }
+  50%, 88% { stroke-dashoffset: 0; }
+  96%, 100% { stroke-dashoffset: 1; }
+}
+
+@keyframes pe-caret {
+  0%, 8% { transform: translateX(-7px); }
+  50%, 88% { transform: translateX(0); }
+  96%, 100% { transform: translateX(-7px); }
+}
+
+@keyframes pe-blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* RAG: lines light up one by one (retrieval), then the sparkle pops (generation) */
+@keyframes rag-read {
+  0%, 10%, 55%, 100% { opacity: 0.45; }
+  20%, 35% { opacity: 1; }
+}
+
+@keyframes rag-spark {
+  0%, 48% { transform: scale(0.72); }
+  60% { transform: scale(1.12); }
+  70%, 100% { transform: scale(1); }
+}
+
+/* Vector search: a ping leaves the query, the nearest points connect */
+@keyframes vec-ping {
+  0% { transform: scale(0.25); opacity: 0.6; }
+  38%, 100% { transform: scale(1); opacity: 0; }
+}
+
+@keyframes vec-edge {
+  0%, 12% { stroke-dashoffset: 1; opacity: 1; }
+  36%, 82% { stroke-dashoffset: 0; opacity: 1; }
+  92%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes vec-near {
+  0%, 26% { fill: var(--ic-soft); }
+  36%, 84% { fill: var(--ic); }
+  94%, 100% { fill: var(--ic-soft); }
+}
+
+@keyframes ops-run {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* QA: the check is drawn, holds, and fades for the next run */
+@keyframes qa-check {
+  0%, 14% { stroke-dashoffset: 1; opacity: 1; }
+  38%, 84% { stroke-dashoffset: 0; opacity: 1; }
+  94%, 100% { stroke-dashoffset: 0; opacity: 0; }
 }
 
 .langs {
@@ -1598,13 +1884,14 @@ button {
   background: #ff9f0a;
 }
 
-/* Reading now: the book under the certificates, on a card of the same kind */
+/* Reading now: the book under the certificates, on a card of the same kind,
+   with a heading as big as "Certificates" and the same rhythm as the section's start */
 .reading {
-  margin-top: 72px;
+  margin-top: var(--section-pad);
 }
 
 .reading .cert {
-  margin-top: 24px;
+  margin-top: 56px;
 }
 
 /* The book's picture: a photo of the book chosen in the site editor (/admin/),
