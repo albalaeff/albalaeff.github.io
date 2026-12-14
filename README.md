@@ -24,9 +24,8 @@ index.html                       Home page
 work/personal-exchange-bot.html  Bot case study
 404.html                         Not-found page (absolute paths on purpose)
 assets/css/main.css              All styles
-assets/js/main.js                Mobile menu, the chat demo and the Everest footage's play/pause
-assets/img/                      Photos, certificate previews, the Everest still, link-preview image (og.jpg)
-assets/video/                    Footage from the Everest game ("In development", home page only)
+assets/js/main.js                Mobile menu, the photo and screenshot carousels, the chat demo
+assets/img/                      Photos, certificate previews, the Everest screenshots, link-preview image (og.jpg)
 assets/docs/                     CV and certificates (PDF)
 assets/fonts/                    Inter (Latin subset)
 admin/                           Visual site editor (see below)
@@ -51,10 +50,9 @@ to `main` through the GitHub API, and Pages publishes it about a minute later.
 - **What can be edited:** every piece of text in `index.html`, `work/personal-exchange-bot.html`
   and `404.html` (bold, italic, links, line breaks), photos and their `alt` text, and the
   book's picture in “Reading now” (see Updating). Not editable
-  here: the animated phone demo (its script lives in `assets/js/main.js`), the Everest
-  video in “In development” (`assets/video/`), `<head>` tags, layout and styles. The still
-  under that video is editable like any photo, but it is the video's first frame: replace both
-  together (see Updating).
+  here: the animated phone demo (its script lives in `assets/js/main.js`), the Godot logo in
+  “In development”, `<head>` tags, layout and styles. The Everest screenshots are photos like
+  any other, but each comes in two sizes and three formats: replace them as Updating says.
 - **How saving works:** the editor finds each block's exact position in the HTML source
   (with [parse5](https://github.com/inikulin/parse5), bundled as `admin/parse5.js`) and
   replaces only that block, so a commit touches only the lines that changed. If the file
@@ -82,17 +80,16 @@ to `main` through the GitHub API, and Pages publishes it about a minute later.
 - **After changing CSS or JS:** bump the `?v=` number in the `main.css` and `main.js` links
   of every page (`index.html`, `work/personal-exchange-bot.html`, `404.html`). GitHub Pages
   caches files for about 10 minutes, and the new number makes browsers load the fresh version.
-- **Everest footage:** real frames of the Godot game for Windows
-  ([Everest-Game](https://github.com/albalaeff/Everest-Game), `godot/`, as of 14 Dec 2026), drawn
-  at 1120×1000 and recorded frame by frame, through the climber's own eyes: at 10:00 you stand at
-  the near end of the ladder over the big crevasse in the Icefall while Pemba, the Sherpa, holds its
-  far end, and your head turns a little and looks down into the crevasse and back up over 12
-  seconds. The look's path repeats every 12 seconds and the last second fades into the first, so
-  the loop has no jump. `assets/video/everest-godot.mp4` is 1120×1000, H.264, 30 fps, no sound; the
-  still under it is its first frame (`assets/img/everest-godot.avif`, `.webp`, `.jpg`), shown until
-  the video plays and kept with reduced motion or Save-Data. The video loads only once the scene
-  is on screen, pauses off screen, and the button in its corner pauses it. A new video needs a
-  new first frame too, under a new file name or a new `?v=`.
+- **Everest screenshots:** four screenshots of the Godot game for Windows
+  ([Everest-Game](https://github.com/albalaeff/Everest-Game)), chosen by Alex (14 Dec 2026), in
+  “In development”: crossing a crevasse, Pemba, a storm and the main menu. On phones they swipe
+  one by one with page dots (`data-carousel` in `main.js`); from 760px the first is big over the
+  other three. Each is `assets/img/everest-<name>.avif` and `.webp` at 1920×1080 and
+  `-960` (960×540), plus a `.jpg` at 1920×1080 for old browsers. To change one, make all five
+  from a 16:9 picture under a new name, then change its `srcset`s, `src`, `alt` and caption.
+- **Godot logo:** the “Made with Godot” pill in “In development” carries the Godot logo by
+  Andrea Calabró ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), inline SVG from
+  [devicon](https://devicon.dev)).
 - **Reading now:** the book card under the certificates (`.reading` in `index.html`). Its title,
   author line, link and picture change in the site editor (click the picture to put a photo of
   the book or its cover there) or in `index.html`; remove the whole `<section class="reading">`

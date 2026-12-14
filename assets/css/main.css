@@ -3892,12 +3892,18 @@ main:has(> .section--mist:last-child) + .footer {
 }
 
 /* ---------- Home: In development, the Everest game ----------
-   Text and facts on the left, footage from the 3D game on the right; on narrower
-   screens it sits between the text and the facts. The still is the video's first
-   frame: it shows until the video plays, and stays with reduced motion. */
+   The text and the facts, then screenshots from the game: on phones a swipeable row
+   with page dots (main.js, data-carousel), from 760px one big shot over three small
+   ones, and from 880px the text and the facts side by side above them. */
 .game__grid {
   display: grid;
   gap: 44px;
+}
+
+.game__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .game__status {
@@ -3916,6 +3922,29 @@ main:has(> .section--mist:last-child) + .footer {
   60% { box-shadow: 0 0 0 5px rgba(255, 159, 10, 0); }
 }
 
+/* "Made with Godot": a pill like the status one, the engine's logo in place of its dot */
+.game__engine {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px 5px 9px;
+  border-radius: 980px;
+  box-shadow: inset 0 0 0 1px #424245;
+  color: var(--stage-graphite);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.game__engine-logo {
+  display: flex;
+  flex: none;
+}
+
+.game__engine-logo svg {
+  width: 20px;
+  height: 20px;
+}
+
 .game__head .h2 {
   margin-top: 22px;
 }
@@ -3924,92 +3953,70 @@ main:has(> .section--mist:last-child) + .footer {
   margin-top: 20px;
 }
 
-.game__scene {
-  position: relative;
-  aspect-ratio: 1 / 1.04;
-  overflow: hidden;
-  border-radius: var(--radius-l);
-  background: #cbd5df; /* the snow's tone, until the still loads */
-  isolation: isolate;
+/* Screenshots (16:9): one per swipe on phones, the row running to the screen's edges */
+.game__shots {
+  position: relative; /* slide positions are measured from here */
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 88%;
+  gap: 12px;
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
 
-.game__scene img,
-.game__video {
-  position: absolute;
-  inset: 0;
+.game__shots::-webkit-scrollbar {
+  display: none;
+}
+
+.game__shots:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.game__shot {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #1d1d1f; /* until the picture loads */
+  isolation: isolate;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.game__shot img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
-/* Over the still from its first frame on, which is the same picture */
-.game__video {
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.game__video.is-shown {
-  opacity: 1;
-}
-
-.game__caption,
-.game__toggle {
+.game__caption {
   position: absolute;
   z-index: 1;
+  bottom: 12px;
+  left: 12px;
+  max-width: calc(100% - 24px);
+  padding: 5px 11px;
+  border-radius: 980px;
   background: rgba(0, 0, 0, 0.42);
   color: #fff;
   -webkit-backdrop-filter: saturate(180%) blur(16px);
   backdrop-filter: saturate(180%) blur(16px);
-}
-
-.game__caption {
-  bottom: 21px;
-  left: 14px;
-  max-width: calc(100% - 86px);
-  padding: 6px 12px;
-  border-radius: 980px;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.3;
   letter-spacing: -0.01em;
 }
 
-.game__toggle {
-  bottom: 14px;
-  right: 14px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.game__toggle:hover {
-  background: rgba(0, 0, 0, 0.58);
-}
-
-.game__toggle:focus-visible {
-  border-radius: 50%;
-}
-
-.game__toggle svg {
-  width: 14px;
-  height: 14px;
-  fill: currentColor;
-}
-
-.game__toggle .game__pause,
-.game__toggle.is-playing .game__play {
-  display: none;
-}
-
-.game__toggle.is-playing .game__pause {
-  display: block;
+/* The page dots main.js puts after the row: close under it, not a grid gap away */
+.game__grid > .gallery-dots {
+  margin-top: -30px;
 }
 
 .game__facts {
@@ -4037,12 +4044,6 @@ main:has(> .section--mist:last-child) + .footer {
   letter-spacing: -0.01em;
 }
 
-@media (min-width: 600px) and (max-width: 879.98px) {
-  .game__scene {
-    aspect-ratio: 16 / 10;
-  }
-}
-
 @media (max-width: 479px) {
   .game__facts {
     grid-template-columns: minmax(0, 1fr);
@@ -4050,28 +4051,48 @@ main:has(> .section--mist:last-child) + .footer {
   }
 }
 
+@media (min-width: 760px) {
+  .game__shots {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+
+  .game__shot:first-child {
+    grid-column: 1 / -1;
+    border-radius: var(--radius-l);
+  }
+
+  .game__shot:first-child .game__caption {
+    bottom: 18px;
+    left: 18px;
+    padding: 6px 12px;
+    font-size: 0.8125rem;
+  }
+}
+
 @media (min-width: 880px) {
   .game__grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
-      "head scene"
-      "facts scene";
-    grid-template-rows: auto 1fr;
-    gap: 48px 64px;
-    align-items: start;
+      "head facts"
+      "shots shots";
+    gap: 64px;
+    align-items: end;
   }
 
   .game__head {
     grid-area: head;
   }
 
-  .game__scene {
-    grid-area: scene;
-    align-self: center;
-  }
-
   .game__facts {
     grid-area: facts;
-    align-self: end;
+  }
+
+  .game__shots {
+    grid-area: shots;
   }
 }
