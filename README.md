@@ -26,7 +26,7 @@ work/personal-exchange-bot.html  Bot case study
 assets/css/main.css              All styles
 assets/js/main.js                Mobile menu, the chat demo and the Everest footage's play/pause
 assets/img/                      Photos, certificate previews, the Everest still, link-preview image (og.jpg)
-assets/video/                    Footage from the 3D Everest game ("In development", home page only)
+assets/video/                    Footage from the Everest game ("In development", home page only)
 assets/docs/                     CV and certificates (PDF)
 assets/fonts/                    Inter (Latin subset)
 admin/                           Visual site editor (see below)
@@ -82,11 +82,14 @@ to `main` through the GitHub API, and Pages publishes it about a minute later.
 - **After changing CSS or JS:** bump the `?v=` number in the `main.css` and `main.js` links
   of every page (`index.html`, `work/personal-exchange-bot.html`, `404.html`). GitHub Pages
   caches files for about 10 minutes, and the new number makes browsers load the fresh version.
-- **Everest footage:** real frames of the 3D game ([Everest-Game](https://github.com/albalaeff/Everest-Game),
-  `?3d&god`): the god mode's camera drifts round the ladder over the big crevasse in the
-  Icefall at 10:00, with the game's clock stopped, 6 seconds one way and back again, so the
-  12-second loop has no jump. `assets/video/everest-3d.mp4` is 1120×1000, H.264, no sound; the
-  still under it is its first frame (`assets/img/everest-3d.avif`, `.webp`, `.jpg`), shown until
+- **Everest footage:** real frames of the Godot game for Windows
+  ([Everest-Game](https://github.com/albalaeff/Everest-Game), `godot/`, as of 14 Dec 2026), drawn
+  at 1120×1000 and recorded frame by frame, through the climber's own eyes: at 10:00 you stand at
+  the near end of the ladder over the big crevasse in the Icefall while Pemba, the Sherpa, holds its
+  far end, and your head turns a little and looks down into the crevasse and back up over 12
+  seconds. The look's path repeats every 12 seconds and the last second fades into the first, so
+  the loop has no jump. `assets/video/everest-godot.mp4` is 1120×1000, H.264, 30 fps, no sound; the
+  still under it is its first frame (`assets/img/everest-godot.avif`, `.webp`, `.jpg`), shown until
   the video plays and kept with reduced motion or Save-Data. The video loads only once the scene
   is on screen, pauses off screen, and the button in its corner pauses it. A new video needs a
   new first frame too, under a new file name or a new `?v=`.
