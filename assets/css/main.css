@@ -2744,405 +2744,332 @@ main:has(> .section--mist:last-child) + .footer {
   }
 }
 
-/* ---------- Approach: one issue through the loop, and the labels ---------- */
-.loop {
-  display: grid;
-  gap: 16px;
-  margin-top: clamp(40px, 6vw, 64px);
+/* ---------- Approach: playtest, coordinate, build, review ---------- */
+.approach {
+  padding-block: clamp(72px, 8.5vw, 116px);
 }
 
-.pipe,
-.power {
-  border-radius: var(--radius-l);
+.approach .lead {
+  text-wrap: balance;
+}
+
+@media (max-width: 400px) {
+  .approach .h2 {
+    font-size: clamp(2rem, 10vw, 2.5rem);
+  }
+}
+
+.workflow {
+  --tile: clamp(52px, 16vw, 64px);
+  --wire: color-mix(in srgb, var(--link) 36%, transparent);
+  position: relative;
+  margin-top: clamp(36px, 4vw, 52px);
+}
+
+.workflow__route {
+  display: none;
+}
+
+.workflow__steps {
+  display: grid;
+  row-gap: 32px;
+}
+
+.workflow__steps li {
+  position: relative;
+  padding-left: calc(var(--tile) + 22px);
+}
+
+.workflow__steps p {
+  margin-top: 8px;
+  color: var(--graphite);
+  text-wrap: pretty;
+}
+
+.workflow__icon {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: grid;
+  place-items: center;
+  width: var(--tile);
+  height: var(--tile);
+  border-radius: 25%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 6%), 0 3px 6px rgb(0 0 0 / 5%),
+    0 10px 24px rgb(20 52 98 / 12%);
+}
+
+.workflow__icon--alex,
+.workflow__icon--alex img {
+  border-radius: 50%;
+}
+
+.workflow__icon--alex img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.workflow__icon--dot::before {
+  content: "";
+  width: 74%;
+  height: 74%;
+  border-radius: 50%;
+  background:
+    radial-gradient(at 66% 15%, #c0fff7, transparent 47%),
+    radial-gradient(at 22% 32%, #48d5ff, transparent 53%),
+    radial-gradient(at 72% 75%, #6142fa, transparent 60%), #007aff;
+  box-shadow: inset 1px 2px 6px rgb(255 255 255 / 55%), 0 3px 10px rgb(23 118 255 / 18%);
+}
+
+.workflow__icon--codex {
+  background: #fff url("../img/codex.svg") center / cover no-repeat;
+  overflow: hidden;
+}
+
+.workflow__icon--github {
+  background: #1d1d1f;
+}
+
+.workflow__icon--github svg {
+  width: 78%;
+  fill: #fff;
+}
+
+/* Phone layout keeps the labels next to the diagram, with no horizontal scrolling. */
+@media (max-width: 879.98px) {
+  .workflow__steps li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: var(--tile);
+    left: calc(var(--tile) / 2 - 1px);
+    height: calc(100% - var(--tile) + 32px);
+    width: 2px;
+    background: var(--wire);
+  }
+
+  .workflow__steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: calc(var(--tile) / 2 - 4.5px);
+    bottom: -6px;
+    width: 9px;
+    height: 9px;
+    border: solid var(--link);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  .workflow__steps li:nth-child(2)::before,
+  .workflow__steps li:nth-child(3)::before {
+    box-shadow: -10px 0 var(--wire), 10px 0 var(--wire);
+  }
+}
+
+@media (min-width: 880px) {
+  .workflow {
+    --tile: clamp(80px, 7.5vw, 96px);
+  }
+
+  .workflow__steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    text-align: center;
+  }
+
+  .workflow__steps li {
+    padding: calc(112px - var(--tile) / 2) clamp(10px, 1.15vw, 18px) 0;
+  }
+
+  .workflow__icon {
+    position: relative;
+    margin: 0 auto 26px;
+  }
+
+  /* Edges run through the centres of four equal columns. */
+  .workflow__route {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 12.5%;
+    width: 75%;
+    height: 160px;
+    pointer-events: none;
+  }
+
+  .workflow__route svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--wire);
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    stroke-width: 2;
+  }
+
+  .workflow__arrows {
+    stroke: var(--link);
+  }
+
+  .workflow__release {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 5px 16px;
+    border-radius: 999px;
+    color: var(--link);
+    background: var(--paper);
+    box-shadow: inset 0 0 0 1px var(--wire);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .workflow__signal {
+    display: none;
+  }
+}
+
+@media (min-width: 880px) and (prefers-reduced-motion: no-preference) {
+  .workflow__signal {
+    display: block;
+    stroke: var(--link);
+    stroke-width: 3;
+    stroke-dasharray: 4 104;
+  }
+
+  .workflow__signal use {
+    animation: workflow-pass 7s ease-in-out infinite;
+  }
+
+  .workflow__signal use:nth-child(2),
+  .workflow__signal use:nth-child(3) {
+    animation-name: workflow-branch;
+  }
+
+  .workflow__signal use:last-child {
+    animation-name: workflow-return;
+  }
+}
+
+@keyframes workflow-pass {
+  0% { stroke-dashoffset: 5; }
+  55%, 100% { stroke-dashoffset: -101; }
+}
+
+@keyframes workflow-branch {
+  0%, 21% { stroke-dashoffset: 5; }
+  55%, 100% { stroke-dashoffset: -101; }
+}
+
+@keyframes workflow-return {
+  0%, 55% { stroke-dashoffset: 5; }
+  96%, 100% { stroke-dashoffset: -101; }
+}
+
+.schedule {
+  margin-top: clamp(32px, 4vw, 52px);
+  padding-inline: clamp(14px, 2.5vw, 32px);
+  border-radius: var(--radius-m);
   background: var(--mist);
 }
 
-/* The loop: issue, agent, plan, the person's review of the plan, code, tests.
-   Agents' steps in Claude's colour, the person's steps in ink.
-   An issue tag hops from step to step and ends merged; #57, #58 and #59 take
-   turns. At rest (reduced motion) it shows the merged issue at the tests. */
-.pipe {
-  --dot: min(44px, 10vw); /* six dots on a phone, with the line still showing between them */
-  --tag: 40px; /* room above the dots for the issue tag */
-  --ok: #248a3d;
-  --claude: #d97757;
-  padding: 22px clamp(10px, 3vw, 40px) 24px;
-  overflow: hidden; /* the runner below reaches past the panel */
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  .pipe {
-    --ok: #30d158;
-  }
-}
-
-@media (min-width: 760px) {
-  .pipe {
-    --dot: 56px;
-    --tag: 46px;
-    padding-block: 32px 34px;
-  }
-}
-
-.pipe__rail {
-  position: relative;
-  padding-top: var(--tag);
-}
-
-.pipe__steps {
+.schedule summary {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-
-.pipe__step {
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 10px;
-}
-
-.pipe__dot {
-  --ring: var(--hairline);
-  position: relative; /* sits over the line */
-  display: grid;
-  place-items: center;
-  width: var(--dot);
-  height: var(--dot);
-  border-radius: 50%;
-  background: var(--raised);
-  box-shadow: 0 0 0 1px var(--ring), 0 0 0 0 transparent;
-  color: var(--ink);
-}
-
-.pipe__dot svg {
-  width: 50%;
-  height: 50%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.pipe__core {
-  fill: currentColor;
-  stroke: none;
-}
-
-.pipe__step--agent svg {
-  width: 56%;
-  height: 56%;
-  fill: var(--claude);
-  stroke: none;
-}
-
-.pipe__step--plan .pipe__dot,
-.pipe__step--code .pipe__dot {
-  color: var(--claude);
-}
-
-.pipe__step--tests .pipe__dot {
-  color: var(--ok);
-}
-
-.pipe__step--tests svg {
-  stroke-width: 2.3;
-}
-
-.pipe__step--review .pipe__dot {
-  --ring: transparent;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: calc(var(--dot) * 0.3);
+  gap: 2px 12px;
+  padding-block: 18px;
   font-weight: 600;
-  letter-spacing: 0;
+  list-style: none;
+  cursor: pointer;
 }
 
-.pipe__name {
-  color: var(--graphite);
-  font-size: min(0.8125rem, 3.6vw); /* a touch smaller below 360px, so six names keep apart */
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-
-@media (min-width: 760px) {
-  .pipe__name {
-    font-size: 0.9375rem;
+@media (max-width: 359px) {
+  .schedule summary {
+    column-gap: 8px;
+    font-size: 1rem;
   }
-}
 
-/* The line joins the first and the last dot (the middles of the first and last of six columns) */
-.pipe__line {
-  position: absolute;
-  left: calc(100% / 12);
-  right: calc(100% / 12);
-  top: calc(var(--tag) + var(--dot) / 2 - 1px);
-  height: 2px;
-  border-radius: 1px;
-  background: var(--hairline);
-}
-
-.pipe__fill {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background-color: var(--ok);
-  transform-origin: left center;
-}
-
-/* The tag rides on a runner as wide as the line, so 20% of it is one step */
-.pipe__runner {
-  position: absolute;
-  left: calc(100% / 12);
-  top: 0;
-  width: calc(100% * 10 / 12);
-  transform: translateX(100%);
-}
-
-.pipe__tag {
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: grid;
-  /* Slimmer on narrow phones: over the last dot, "Merged" has to stay inside the panel */
-  padding: 5px min(10px, 2.2vw);
-  border-radius: 980px;
-  background-color: var(--ok);
-  color: var(--paper);
-  font-size: min(0.75rem, 3.45vw);
-  line-height: 1.3;
-  font-weight: 600;
-  letter-spacing: 0;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  transform: translateX(-50%);
-}
-
-@media (min-width: 760px) {
-  .pipe__tag {
-    padding: 6px 12px;
+  .schedule summary .small {
     font-size: 0.8125rem;
   }
 }
 
-.pipe__tag::after {
+.schedule summary::-webkit-details-marker {
+  display: none;
+}
+
+.schedule summary svg {
+  color: var(--link);
+  grid-row: 1 / 3;
+}
+
+.schedule summary .small {
+  grid-column: 2;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.schedule summary::after {
   content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -3px;
-  width: 8px;
-  height: 8px;
-  margin-left: -4px;
-  border-radius: 1.5px;
-  background: inherit;
-  transform: rotate(45deg);
+  grid-area: 1 / 3 / 3 / 4;
+  width: 10px;
+  height: 10px;
+  margin-inline: 5px;
+  border: solid var(--link);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
 }
 
-.pipe__tag b {
-  grid-area: 1 / 1;
-  font-weight: inherit;
-  text-align: center;
-  opacity: 0;
+.schedule[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
 }
 
-.pipe__tag b:last-child {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  /* One round is 10 s: the tag rests 1 s on each of the six steps and takes
-     0.5 s to hop to the next one, so each step keeps the old 8 s rhythm */
-  .pipe__runner {
-    animation: pipe-run 10s cubic-bezier(0.55, 0, 0.25, 1) infinite;
-  }
-
-  .pipe__fill {
-    animation: pipe-fill 10s cubic-bezier(0.55, 0, 0.25, 1) infinite;
-  }
-
-  .pipe__tag {
-    animation: pipe-tag 10s ease-out infinite;
-  }
-
-  .pipe__tag b:nth-child(1) { animation: pipe-no-1 30s linear infinite; }
-  .pipe__tag b:nth-child(2) { animation: pipe-no-2 30s linear infinite; }
-  .pipe__tag b:nth-child(3) { animation: pipe-no-3 30s linear infinite; }
-  .pipe__tag b:nth-child(4) { animation: pipe-merged 10s linear infinite; }
-
-  /* Each step lights up while the tag is on it: the same keyframes, shifted
-     so they start when the tag arrives (3%, 18%, 33%, 48%, 63% and 78% of the loop) */
-  .pipe__step:nth-child(1) { --at: -9.7s; }
-  .pipe__step:nth-child(2) { --at: -8.2s; }
-  .pipe__step:nth-child(3) { --at: -6.7s; }
-  .pipe__step:nth-child(4) { --at: -5.2s; }
-  .pipe__step:nth-child(5) { --at: -3.7s; }
-  .pipe__step:nth-child(6) { --at: -2.2s; }
-
-  .pipe__dot {
-    animation: pipe-ping 10s ease-out var(--at) infinite;
-  }
-
-  .pipe__name {
-    animation: pipe-name 10s ease-out var(--at) infinite;
-  }
-}
-
-@keyframes pipe-run {
-  0%, 13% { transform: translateX(0); }
-  18%, 28% { transform: translateX(20%); }
-  33%, 43% { transform: translateX(40%); }
-  48%, 58% { transform: translateX(60%); }
-  63%, 73% { transform: translateX(80%); }
-  78%, 100% { transform: translateX(100%); }
-}
-
-@keyframes pipe-fill {
-  0%, 13% { transform: scaleX(0); background-color: var(--link); opacity: 1; }
-  18%, 28% { transform: scaleX(0.2); }
-  33%, 43% { transform: scaleX(0.4); }
-  48%, 58% { transform: scaleX(0.6); }
-  63%, 73% { transform: scaleX(0.8); }
-  78% { transform: scaleX(1); background-color: var(--link); }
-  82%, 93% { transform: scaleX(1); background-color: var(--ok); opacity: 1; }
-  99%, 100% { transform: scaleX(1); background-color: var(--ok); opacity: 0; }
-}
-
-@keyframes pipe-tag {
-  0% { opacity: 0; transform: translate(-50%, 6px); background-color: var(--ink); }
-  3% { opacity: 1; transform: translate(-50%, 0); }
-  80% { transform: translate(-50%, 0) scale(1); background-color: var(--ink); }
-  82% { transform: translate(-50%, -2px) scale(1.08); background-color: var(--ok); }
-  85% { transform: translate(-50%, 0) scale(1); }
-  94% { opacity: 1; }
-  98%, 100% { opacity: 0; transform: translate(-50%, 0) scale(1); background-color: var(--ok); }
-}
-
-@keyframes pipe-merged {
-  0%, 81% { opacity: 0; }
-  82%, 100% { opacity: 1; }
-}
-
-/* Three rounds of the loop: #57, then #58, then #59 (each gives way to
-   "Merged" at 8.1-8.2 s of its round) */
-@keyframes pipe-no-1 {
-  0%, 27% { opacity: 1; }
-  27.333%, 100% { opacity: 0; }
-}
-
-@keyframes pipe-no-2 {
-  0%, 33.3% { opacity: 0; }
-  33.4%, 60.333% { opacity: 1; }
-  60.667%, 100% { opacity: 0; }
-}
-
-@keyframes pipe-no-3 {
-  0%, 66.6% { opacity: 0; }
-  66.7%, 93.667% { opacity: 1; }
-  94%, 100% { opacity: 0; }
-}
-
-@keyframes pipe-ping {
-  0%, 13%, 100% {
-    box-shadow: 0 0 0 1px var(--ring), 0 0 0 0 transparent;
-    transform: scale(1);
-  }
-  2.5%, 10% {
-    box-shadow: 0 0 0 2px var(--link), 0 0 0 7px color-mix(in srgb, var(--link) 16%, transparent);
-    transform: scale(1.08);
-  }
-}
-
-@keyframes pipe-name {
-  0%, 13%, 100% { color: var(--graphite); }
-  2.5%, 10% { color: var(--ink); }
-}
-
-/* Labels set the power: bars grow from the lightest model and effort to the strongest */
-.power {
-  --bar: 36px;
-  padding: 24px clamp(20px, 3vw, 40px) 26px;
-}
-
-@media (min-width: 760px) {
-  .power {
-    --bar: 48px;
-    padding-block: 32px 34px;
-  }
-}
-
-.power__scales {
-  --col: min(64px, calc((100% - 4 * 6px) / 5));
+.schedule dl > div {
   display: grid;
-  gap: 20px 56px;
-  margin-top: 16px;
+  gap: 4px 20px;
+  padding-block: 16px;
+  border-top: 1px solid var(--hairline);
+  font-size: 1rem;
 }
 
-/* Side by side: one share of the width per bar, so every bar is equally wide */
-@media (min-width: 760px) {
-  .power__scales {
-    --col: minmax(0, 1fr);
-    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
-    max-width: 760px;
-  }
+.schedule dt {
+  color: var(--link);
+  font-weight: 500;
 }
 
-@media (min-width: 1000px) {
-  .power {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
-    align-items: center;
-    gap: 40px;
-  }
-
-  .power__scales {
-    margin-top: 0;
-  }
-}
-
-.scale__key {
+.schedule dd {
   color: var(--graphite);
-  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.8125rem;
-  letter-spacing: 0;
 }
 
-.scale__steps {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: var(--col);
-  align-items: end;
-  gap: 6px;
-  margin-top: 8px;
-}
-
-.scale__steps li {
-  display: grid;
-  gap: 8px;
-}
-
-.scale__steps li::before {
-  content: "";
-  height: calc(var(--h) * var(--bar));
-  border-radius: 7px;
-  background: var(--link);
-  opacity: calc(0.22 + var(--h) * 0.78);
-}
-
-.scale__steps code {
-  color: var(--graphite);
-  font-size: 0.8125rem;
-  line-height: 1.2;
-  letter-spacing: 0;
-  text-align: center;
-  white-space: nowrap;
-}
-
-.scale__steps li:last-child code {
+.schedule strong {
   color: var(--ink);
   font-weight: 600;
+}
+
+@media (min-width: 680px) {
+  .schedule summary {
+    grid-template-columns: auto 1fr auto auto;
+    column-gap: 16px;
+    padding-block: 22px;
+  }
+
+  .schedule summary .small {
+    grid-column: 3;
+  }
+
+  .schedule summary svg,
+  .schedule summary::after {
+    grid-area: auto;
+  }
+
+  .schedule dl > div {
+    grid-template-columns: 10em 1fr;
+  }
 }
 
 /* ---------- Home: hero photo spans the whole text block ---------- */
