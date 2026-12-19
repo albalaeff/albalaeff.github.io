@@ -256,7 +256,7 @@
     const bob = 2.7 * Math.sin(3 * phase) + 3 * nod;
     const tilt = 5 * Math.sin(2 * phase) + 10 * beat(1.8, 1.2);
     move(plush, `translate(0 ${bob}) rotate(${tilt} 50 50)`);
-    move(gaze, mobile ? `translate(0 ${look})` : `translate(${look} ${1.4 * Math.cos(phase * 3)})`);
+    move(gaze, mobile && !resumeVisible ? `translate(0 ${look})` : `translate(${look} ${1.4 * Math.cos(phase * 3)})`);
     move(eyes, `translate(0 43) scale(1 ${1 - 0.95 * blink}) translate(0 -43)`);
 
     // The shell rolls around the stationary terminal as the branches arrive.
@@ -278,12 +278,50 @@
     move(tail, `rotate(${3 + 10 * Math.sin(phase * 5) + 19 * done} 40 81)`);
   }
 
+  // The résumé uses the same SVG marks as the larger graph. Run their
+  // shared clock when either view is visible, without painting a hidden canvas.
+  const resume = document.querySelector(".cv-flow");
+  const status = resume?.querySelector(".cv-flow__status");
+  const progress = resume?.querySelector(".cv-flow__progress");
+  let resumeVisible = false;
+  const branches = [...(resume?.querySelectorAll("[data-route]") || [])].map((path) => {
+    const packet = document.createElementNS(path.namespaceURI, "circle");
+    packet.setAttribute("r", "4.5");
+    packet.setAttribute("stroke", "var(--mist)");
+    packet.setAttribute("stroke-width", "1.5");
+    path.after(packet);
+    return { path, packet, length: path.getTotalLength(), color: path.getAttribute("stroke") };
+  });
+
+  function drawResume() {
+    const t = reduce.matches ? cycle : time;
+    const label = t < 2.4 ? "Dot assigns tasks" :
+      t < 4.4 ? "Codex builds and tests" :
+      t < 6.1 ? "GitHub runs checks" :
+      t < 7.8 ? "Dot reviews the code" : "Pull request merged";
+    if (status.textContent !== label) status.textContent = label;
+    resume.style.color = t < 7.8 ? "var(--run)" : "var(--ok)";
+    progress.setAttribute("width", 76 * clamp(t / 7.8));
+
+    branches.forEach(({ path, packet, length, color }, i) => {
+      const start = 1.15 + i * 0.19;
+      const send = clamp((t - start) / 2);
+      const test = clamp((t - 4.1 - i * 0.19) / 1.8);
+      const review = smooth(clamp((t - 6 - i * 0.15) / 1.7));
+      const pos = path.getPointAtLength(length * ((send + test) / 2 - review));
+      move(packet, `translate(${pos.x} ${pos.y})`);
+      packet.setAttribute("fill", test >= 0.5 ? "var(--ok)" : color);
+    });
+  }
+
   function draw() {
     if (!centers) return;
+    animateMarks();
+    if (resumeVisible || (resume && reduce.matches)) drawResume();
+    if (!visible && !reduce.matches) return;
     ctx.clearRect(0, 0, width, height);
     links.forEach(track);
     centers.forEach(receive);
-    animateMarks();
     if (!reduce.matches) links.forEach(packet);
     feedback.classList.toggle("is-active", !reduce.matches && time > 7.79 && time < 8.44);
   }
@@ -299,11 +337,14 @@
     cancelAnimationFrame(frame);
     last = 0;
     draw();
-    if (visible && !reduce.matches && !document.hidden) frame = requestAnimationFrame(tick);
+    if ((visible || resumeVisible) && !reduce.matches && !document.hidden) frame = requestAnimationFrame(tick);
   }
 
   new ResizeObserver(layout).observe(steps);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(root);
+  if (resume) {
+    new IntersectionObserver(([entry]) => { resumeVisible = entry.isIntersecting; sync(); }).observe(resume);
+  }
   document.addEventListener("visibilitychange", sync);
   reduce.addEventListener("change", sync);
   dark.addEventListener("change", draw);
