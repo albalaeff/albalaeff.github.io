@@ -18,6 +18,7 @@
   const dark = matchMedia("(prefers-color-scheme: dark)");
   const turn = 2 * Math.PI;
   const cycle = 9.6;
+  const bleed = 16; // Room for glows beyond the first tile and the return path.
   const blue = "#147aff";
   const green = "#16b975";
   const lanes = ["#009fd9", "#5260ff", "#9852ef"];
@@ -56,14 +57,16 @@
     size = rects[0].width;
     mobile = rects[1].top > rects[0].bottom;
     centers = rects.map((r) => ({ x: r.left - box.left + size / 2, y: r.top - box.top + size / 2 }));
-    width = Math.ceil(mobile ? centers[0].x + size / 2 + 20 : box.width);
-    height = Math.ceil(mobile ? box.height : centers[0].y + size / 2 + 52);
+    width = Math.ceil(mobile ? centers[0].x + size / 2 + 20 : box.width) + 2 * bleed;
+    height = Math.ceil(mobile ? box.height : centers[0].y + size / 2 + 52) + 2 * bleed;
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = width * ratio;
     canvas.height = height * ratio;
     canvas.style.width = width + "px";
     canvas.style.height = height + "px";
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    canvas.style.left = canvas.style.top = -bleed + "px";
+    ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+    ctx.translate(bleed, bleed);
     ctx.lineJoin = ctx.lineCap = "round";
 
     // Work in the direction of travel. On phones the same paths run down
@@ -194,33 +197,43 @@
     const color = [blue, "#138ceb", "#7859ff", green][i];
     const energy = reduce.matches ? 0 : clamp(age / 0.15) * clamp(1 - age / 1.55);
     const lift = Math.sin(clamp(age / 0.84) * Math.PI) * energy;
-    const radius = size * 0.5;
+    const offsetY = -5 * lift;
+    const tileScale = 1 + lift * 0.10;
+    const y = p.y + offsetY;
+    const radius = size * tileScale / 2;
     const delay = [0.2, 0.15, 0.22, 0.36][i];
     const t = clamp((age - delay) / 0.88);
-    const r = radius + 6 + t * (mobile ? 12 : 26);
 
     if (energy > 0) {
       ctx.save();
       ctx.globalAlpha = energy;
-      glow(p.x, p.y, mobile ? radius + 20 : radius * 2.1, color + "b0");
+      glow(p.x, y, mobile ? radius + 20 : radius * 2.1, color + "b0");
       if (t > 0 && t < 1 && ctx.roundRect) {
+        // Leave room for the sparks in the 20px between the tile and the text on phones.
+        const gap = 6 + t * (mobile ? 7 : 26);
+        const r = radius + gap;
+        // Offset the tile's 25% corners (50% for the photo) by the same gap as the sides.
+        const corner = i ? radius / 2 + gap : r;
         ctx.globalAlpha = (1 - t) ** 2;
         ctx.beginPath();
-        ctx.roundRect(p.x - r, p.y - r, r * 2, r * 2, i ? r / 1.8 : r);
+        ctx.roundRect(p.x - r, y - r, r * 2, r * 2, corner);
         ctx.strokeStyle = color;
         ctx.lineWidth = 2.2;
         ctx.stroke();
+        // Keep the sparks outside the stroke, including at the rounded corners.
         for (let k = 0; k < 10; k++) {
           const a = k * turn / 10 + 0.28;
-          const d = radius * 1.2 + t * (k % 2 ? 42 : 29) * (mobile ? 0.36 : 1);
-          circle(p.x + Math.cos(a) * d, p.y + Math.sin(a) * d, 2.4 - t, color);
+          const dx = Math.cos(a), dy = Math.sin(a);
+          const edge = i ? r / Math.max(Math.abs(dx), Math.abs(dy)) : r;
+          const d = edge + 5 + (k % 2 && !mobile ? t * 12 : 0);
+          circle(p.x + dx * d, y + dy * d, 2.4 - t, color);
         }
       }
       ctx.restore();
     }
 
     const tile = tiles[i];
-    tile.style.transform = lift > 0 ? "translateY(" + (-5 * lift) + "px) scale(" + (1 + lift * 0.10) + ")" : "";
+    tile.style.transform = lift > 0 ? "translateY(" + offsetY + "px) scale(" + tileScale + ")" : "";
 
     if (i === 3) {
       const appear = clamp((age - 0.46) / 0.32);
@@ -319,7 +332,7 @@
     animateMarks();
     if (resumeVisible || (resume && reduce.matches)) drawResume();
     if (!visible && !reduce.matches) return;
-    ctx.clearRect(0, 0, width, height);
+    ctx.clearRect(-bleed, -bleed, width, height);
     links.forEach(track);
     centers.forEach(receive);
     if (!reduce.matches) links.forEach(packet);
