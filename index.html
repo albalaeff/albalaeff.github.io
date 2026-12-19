@@ -26,7 +26,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/main.css?v=20261219-1">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261219-2">
 
   <script type="application/ld+json">
   {
@@ -235,80 +235,115 @@
     <!-- Approach -->
     <section class="section approach" id="approach" aria-labelledby="approach-title">
       <div class="wrap">
-        <div class="section-head section-head--center">
-          <h2 class="h2" id="approach-title">How I build with AI.</h2>
-          <p class="lead">I work with Codex on my climbing simulator, <a href="#game">Everest</a>. Five Dot agents coordinate tasks, review code and deliver new builds to my PC.</p>
-        </div>
+        <h2 class="h2" id="approach-title">How I build with AI.</h2>
 
-        <div class="workflow" data-anim>
-          <div class="workflow__route" aria-hidden="true">
-            <svg viewBox="0 0 900 160" preserveAspectRatio="none" focusable="false">
-              <defs>
-                <path id="work-main" pathLength="100" d="M0 112H900"/>
-                <path id="work-fork" pathLength="100" d="M300 112H365C440 112 405 78 482 78H718C795 78 760 112 835 112H900"/>
-                <path id="work-return" pathLength="100" d="M900 112V44Q900 16 872 16H28Q0 16 0 44V112"/>
-              </defs>
-              <g>
-                <use href="#work-main"/>
-                <use href="#work-fork"/>
-                <use href="#work-fork" transform="translate(0 224) scale(1 -1)"/>
-                <use href="#work-return"/>
-              </g>
-              <g class="workflow__signal">
-                <use href="#work-main"/>
-                <use href="#work-fork"/>
-                <use href="#work-fork" transform="translate(0 224) scale(1 -1)"/>
-                <use href="#work-return"/>
-              </g>
-              <path class="workflow__arrows" d="M143 106l7 6-7 6M443 106l7 6-7 6M743 106l7 6-7 6M674 10l-7 6 7 6M240 10l-7 6 7 6"/>
-            </svg>
-            <span class="workflow__release">New Windows build</span>
+        <div class="workflow">
+          <canvas class="workflow__graph" aria-hidden="true"></canvas>
+          <div class="workflow__feedback" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 3 10l5 5M3 10h11a6 6 0 0 1 6 6v3"/></svg>
+            Review &amp; feedback
           </div>
-
           <ol class="workflow__steps" role="list">
             <li>
-              <picture class="workflow__icon workflow__icon--alex" aria-hidden="true">
-                <source type="image/avif" srcset="assets/img/portrait-phone.avif">
-                <source type="image/webp" srcset="assets/img/portrait-phone.webp">
-                <img src="assets/img/portrait-phone.jpg" width="640" height="640" loading="lazy" decoding="async" alt="">
-              </picture>
-              <h3 class="h3">I set priorities</h3>
-              <p>I play the latest build and flag what feels off, like a climber’s boot sliding when it should stay planted.</p>
+              <div class="workflow__node" aria-hidden="true">
+                <picture class="workflow__icon workflow__icon--alex">
+                  <source type="image/avif" srcset="assets/img/portrait-phone.avif">
+                  <source type="image/webp" srcset="assets/img/portrait-phone.webp">
+                  <img src="assets/img/portrait-phone.jpg" width="640" height="640" loading="lazy" decoding="async" alt="">
+                </picture>
+              </div>
+              <h3 class="h3">I set the goal</h3>
+              <p>I explain what I need, try the result and decide what to change next.</p>
             </li>
             <li>
-              <span class="workflow__icon workflow__icon--dot" aria-hidden="true"></span>
+              <div class="workflow__node" aria-hidden="true">
+                <svg class="workflow__icon workflow__icon--dot" viewBox="0 0 100 100" focusable="false">
+                  <defs>
+                    <radialGradient id="dot-plush" cx=".35" cy=".2" r=".83">
+                      <stop stop-color="#fff"/><stop offset=".46" stop-color="#f8f8fb"/>
+                      <stop offset=".8" stop-color="#dfdfe5"/><stop offset="1" stop-color="#aba9b2"/>
+                    </radialGradient>
+                    <radialGradient id="dot-tuft" cx=".47" cy=".36" r=".65">
+                      <stop stop-color="#fff" stop-opacity=".85"/><stop offset=".6" stop-color="#fff" stop-opacity=".18"/>
+                      <stop offset="1" stop-color="#827f8e" stop-opacity=".26"/>
+                    </radialGradient>
+                    <radialGradient id="dot-eye" cx=".32" cy=".2" r=".82">
+                      <stop stop-color="#48464e"/><stop offset=".55" stop-color="#171619"/><stop offset="1" stop-color="#060609"/>
+                    </radialGradient>
+                    <filter id="dot-fleece" color-interpolation-filters="sRGB">
+                      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="12"/>
+                      <feColorMatrix type="saturate" values="0"/>
+                      <feComposite in2="SourceGraphic" operator="in"/>
+                    </filter>
+                    <path id="dot-shape" d="M27 29C30 15 46 7 57 19C71 15 83 26 80 42C92 51 86 69 72 71C68 85 53 92 42 80C26 84 16 73 19 58C8 49 12 32 27 29Z"/>
+                  </defs>
+                  <g data-plush>
+                    <use href="#dot-shape" fill="url(#dot-plush)"/>
+                    <g fill="url(#dot-tuft)">
+                      <circle cx="42" cy="30" r="15.5" opacity=".34"/>
+                      <circle cx="64" cy="35" r="16" opacity=".27"/>
+                      <circle cx="30" cy="46" r="16" opacity=".32"/>
+                      <circle cx="69" cy="55" r="16.5" opacity=".25"/>
+                      <circle cx="35" cy="64" r="16" opacity=".36"/>
+                      <circle cx="55" cy="70" r="16" opacity=".32"/>
+                    </g>
+                    <use href="#dot-shape" fill="#fff" filter="url(#dot-fleece)" opacity=".16"/>
+                    <g data-gaze>
+                      <g data-eyes fill="url(#dot-eye)">
+                        <ellipse cx="42.5" cy="43" rx="3.9" ry="5.9"/>
+                        <ellipse cx="57.5" cy="43" rx="3.9" ry="5.9"/>
+                        <g fill="#fff" opacity=".68"><circle cx="41.4" cy="40.4" r=".8"/><circle cx="56.4" cy="40.4" r=".8"/></g>
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+              </div>
               <h3 class="h3">Dot coordinates</h3>
-              <p>Dot picks up ready GitHub issues from the current iteration and resumes stalled work without duplicating it.</p>
+              <p>Dot picks up ready issues, assigns tasks and follows up when work stalls.</p>
             </li>
             <li>
-              <span class="workflow__icon workflow__icon--codex" aria-hidden="true"></span>
+              <div class="workflow__node" aria-hidden="true">
+                <svg class="workflow__icon workflow__icon--codex" viewBox="0 0 24 24" focusable="false">
+                  <defs>
+                    <linearGradient id="codex-sky" x1="0" x2="0" y1="0" y2="1">
+                      <stop stop-color="#b1a7ff"/><stop offset=".5" stop-color="#7a9dff"/><stop offset="1" stop-color="#3941ff"/>
+                    </linearGradient>
+                  </defs>
+                  <path data-cloud fill="url(#codex-sky)" d="M9.064 3.344a4.578 4.578 0 012.285-.312c1 .115 1.891.54 2.673 1.275.01.01.024.017.037.021a.09.09 0 00.043 0 4.55 4.55 0 013.046.275l.047.022.116.057a4.581 4.581 0 012.188 2.399c.209.51.313 1.041.315 1.595a4.24 4.24 0 01-.134 1.223.123.123 0 00.03.115c.594.607.988 1.33 1.183 2.17.289 1.425-.007 2.71-.887 3.854l-.136.166a4.548 4.548 0 01-2.201 1.388.123.123 0 00-.081.076c-.191.551-.383 1.023-.74 1.494-.9 1.187-2.222 1.846-3.711 1.838-1.187-.006-2.239-.44-3.157-1.302a.107.107 0 00-.105-.024c-.388.125-.78.143-1.204.138a4.441 4.441 0 01-1.945-.466 4.544 4.544 0 01-1.61-1.335c-.152-.202-.303-.392-.414-.617a5.81 5.81 0 01-.37-.961 4.582 4.582 0 01-.014-2.298.124.124 0 00.006-.056.085.085 0 00-.027-.048 4.467 4.467 0 01-1.034-1.651 3.896 3.896 0 01-.251-1.192 5.189 5.189 0 01.141-1.6c.337-1.112.982-1.985 1.933-2.618.212-.141.413-.251.601-.33.215-.089.43-.164.646-.227a.098.098 0 00.065-.066 4.51 4.51 0 01.829-1.615 4.535 4.535 0 011.837-1.388z"/>
+                  <g stroke="#fff" fill="none" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round">
+                    <path data-prompt d="M7.91 9.55 9.36 12.08 7.91 14.54"/>
+                    <path data-cursor d="M12.55 14.54H16.18"/>
+                  </g>
+                </svg>
+              </div>
               <h3 class="h3">Codex builds</h3>
-              <p>I describe how a feature should work. Codex agents build and test changes in parallel on separate branches.</p>
+              <p>I work with Codex to build and test changes in parallel on separate branches.</p>
             </li>
             <li>
-              <span class="workflow__icon workflow__icon--github" aria-hidden="true">
-                <svg viewBox="0 0 240 240" focusable="false"><use href="#github-mark"/></svg>
-              </span>
+              <div class="workflow__node" aria-hidden="true">
+                <span class="workflow__icon workflow__icon--github">
+                  <svg viewBox="0 0 100 100" focusable="false">
+                    <circle cx="50" cy="50" r="47.5" fill="#fff"/>
+                    <g fill="#1d1d1f">
+                      <path data-tail d="M41 85C25 88 25 83 20 76C17 72 13 71 15 70C19 68 23 73 25 75C31 82 35 79 42 78Z"/>
+                      <path d="M38 99V82Q38 75 43 70V59H57V70Q62 75 62 82V99Z"/>
+                      <g data-octocat>
+                        <path data-ear-left d="M25 42C23 36 22 22 26 23Q33 24 44 32Z"/>
+                        <path data-ear-right d="M75 42C77 36 78 22 74 23Q67 24 56 32Z"/>
+                        <path d="M20 49C20 33 32 26.5 50 26.5S80 33 80 49C80 66 69 72.8 50 72.8S20 66 20 49Z"/>
+                      </g>
+                    </g>
+                  </svg>
+                </span>
+                <svg class="workflow__merged" viewBox="0 0 32 32" fill="none" stroke-width="2.5">
+                  <circle cx="16" cy="16" r="14" fill="#159963" stroke="var(--paper)"/>
+                  <path d="m9.5 16 4.5 4.5 8.5-9" pathLength="1" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
               <h3 class="h3">GitHub checks</h3>
-              <p>GitHub Actions tests the game and builds it for Windows. Dot reviews the code and merges pull requests that pass.</p>
+              <p>GitHub Actions runs tests. Dot reviews each pull request and merges it when ready.</p>
             </li>
           </ol>
-
-          <details class="schedule">
-            <summary>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.8V12l3.4 2"/></svg>
-              <span>Automation schedule</span>
-              <span class="small">5 Dot agents · 1 Codex sync</span>
-            </summary>
-            <dl>
-              <div><dt>Every 15 minutes</dt><dd><strong>Dot reviews pull requests.</strong> It reads the code changes, tracks CI and merges when the checks pass.</dd></div>
-              <div><dt>Every 30 minutes</dt><dd><strong>Dot picks the next issue.</strong> It starts ready Godot tasks from the current iteration.</dd></div>
-              <div><dt>Every 30 minutes</dt><dd><strong>Dot watches for stalls.</strong> It resumes interrupted work after checking that no other agent is already on it.</dd></div>
-              <div><dt>Hourly</dt><dd><strong>Dot updates the game on my PC.</strong> It installs the latest published Windows build when the game isn’t running.</dd></div>
-              <div><dt>Every 6 hours</dt><dd><strong>Dot checks the wiki.</strong> It compares the Everest wiki with the latest changes to the game.</dd></div>
-              <div><dt>Hourly</dt><dd><strong>Codex syncs project updates to Dot.</strong> This runs separately from the five Dot agents.</dd></div>
-            </dl>
-          </details>
         </div>
       </div>
     </section>
@@ -629,7 +664,7 @@
           <a class="social" href="https://t.me/albalaeff" rel="noopener" aria-label="Telegram: @albalaeff" title="Telegram"><img src="assets/img/telegram-logo.webp" width="48" height="48" alt="" decoding="async"></a>
           <a class="social social--phone" href="tel:+421950704527" aria-label="Phone: +421 950 704 527" title="+421 950 704 527"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="24" fill="#34c759"/><path fill="#fff" transform="translate(10.8 10.8) scale(1.1)" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></a>
           <a class="social" href="https://www.linkedin.com/in/albalaeff" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><img src="assets/img/linkedin-logo.webp" width="48" height="48" alt="" decoding="async"></a>
-          <a class="social social--github" href="https://github.com/albalaeff" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 240 240" aria-hidden="true" focusable="false"><path id="github-mark" transform="translate(0 240) scale(.1 -.1)" d="M970 2301 c-305 -68 -555 -237 -727 -493 -301 -451 -241 -1056 143 -1442 115 -116 290 -228 422 -271 49 -16 55 -16 77 -1 24 16 25 20 25 135 l0 118 -88 -5 c-103 -5 -183 13 -231 54 -17 14 -50 62 -73 106 -38 74 -66 108 -144 177 -26 23 -27 24 -9 37 43 32 130 1 185 -65 96 -117 133 -148 188 -160 49 -10 94 -6 162 14 9 3 21 24 27 48 6 23 22 58 35 77 l24 35 -81 16 c-170 35 -275 96 -344 200 -64 96 -85 179 -86 334 0 146 16 206 79 288 28 36 31 47 23 68 -15 36 -11 188 5 234 13 34 20 40 47 43 45 5 129 -24 214 -72 l73 -42 64 15 c91 21 364 20 446 0 l62 -16 58 35 c77 46 175 82 224 82 39 0 39 -1 55 -52 17 -59 20 -166 5 -217 -8 -30 -6 -39 16 -68 109 -144 121 -383 29 -579 -62 -129 -193 -219 -369 -252 l-84 -16 31 -55 32 -56 3 -223 4 -223 25 -16 c23 -15 28 -15 76 2 80 27 217 101 292 158 446 334 590 933 343 1431 -145 293 -419 518 -733 602 -137 36 -395 44 -525 15z"/></svg></a>
+          <a class="social social--github" href="https://github.com/albalaeff" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 240 240" aria-hidden="true" focusable="false"><path transform="translate(0 240) scale(.1 -.1)" d="M970 2301 c-305 -68 -555 -237 -727 -493 -301 -451 -241 -1056 143 -1442 115 -116 290 -228 422 -271 49 -16 55 -16 77 -1 24 16 25 20 25 135 l0 118 -88 -5 c-103 -5 -183 13 -231 54 -17 14 -50 62 -73 106 -38 74 -66 108 -144 177 -26 23 -27 24 -9 37 43 32 130 1 185 -65 96 -117 133 -148 188 -160 49 -10 94 -6 162 14 9 3 21 24 27 48 6 23 22 58 35 77 l24 35 -81 16 c-170 35 -275 96 -344 200 -64 96 -85 179 -86 334 0 146 16 206 79 288 28 36 31 47 23 68 -15 36 -11 188 5 234 13 34 20 40 47 43 45 5 129 -24 214 -72 l73 -42 64 15 c91 21 364 20 446 0 l62 -16 58 35 c77 46 175 82 224 82 39 0 39 -1 55 -52 17 -59 20 -166 5 -217 -8 -30 -6 -39 16 -68 109 -144 121 -383 29 -579 -62 -129 -193 -219 -369 -252 l-84 -16 31 -55 32 -56 3 -223 4 -223 25 -16 c23 -15 28 -15 76 2 80 27 217 101 292 158 446 334 590 933 343 1431 -145 293 -419 518 -733 602 -137 36 -395 44 -525 15z"/></svg></a>
           <a class="btn contact__cv" href="assets/docs/Aleksandr-Balaev-CV.pdf?v=20261214-2" type="application/pdf">Download CV</a>
         </div>
       </div>
@@ -645,6 +680,7 @@
     </div>
   </footer>
 
+  <script src="assets/js/workflow.js?v=20261219-2" defer></script>
   <script src="assets/js/main.js?v=20261214-1" defer></script>
 </body>
 </html>
