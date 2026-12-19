@@ -78,12 +78,13 @@ to `main` through the GitHub API, and Pages publishes it about a minute later.
   background graphics on (the page sets A4 itself), check it is still one page, and replace the
   PDF. Then bump the `?v=` on the CV links in `index.html` and `work/personal-exchange-bot.html`
   so browsers fetch the new copy.
-- **After changing CSS or JS:** bump the `?v=` number in the `main.css` and `main.js` links
+- **After changing CSS or JS:** bump the `?v=` number in the stylesheet or script links
   of every page (`index.html`, `work/personal-exchange-bot.html`, `404.html`). GitHub Pages
   caches files for about 10 minutes, and the new number makes browsers load the fresh version.
 - **Approach:** the four steps in `#approach` describe the workflow. The graph in
   `assets/js/workflow.js` connects the icons and stops when the section is off screen.
   Dot, the Codex prompt and the Octocat are inline SVGs with animated parts.
+  The AI engineering row reuses these marks alongside the Claude Code demo.
   The Codex shape is adapted from [Lobe Icons](https://github.com/lobehub/lobe-icons/blob/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/codex-color.svg)
   ([MIT license](assets/img/codex-LICENSE.txt)). All artwork loads locally.
 - **Everest screenshots:** four screenshots of the Godot game for Windows

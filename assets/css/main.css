@@ -1207,7 +1207,7 @@ button {
   max-width: none;
 }
 
-/* AI engineering: Claude hands issues to Claude Code agents and gets results back */
+/* AI engineering */
 .orch {
   --ok: #248a3d;
   --run: var(--link);
@@ -1224,18 +1224,48 @@ button {
   }
 }
 
-.skillset .orch {
-  max-width: 400px;
+/* The original Claude demo and the Dot / Codex handoff share one row when they fit. */
+.skillset .ai-demos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+  max-width: none;
   margin-top: 18px;
+  user-select: none;
   -webkit-user-select: none;
-  user-select: none; /* its labels shouldn't end up in copied text */
 }
 
-/* Phones: the panel uses the full width under the text */
 @media (max-width: 759px) {
-  .skillset .orch {
+  .skillset .ai-demos {
     margin-left: -84px;
   }
+}
+
+.cv-flow {
+  color: var(--ok);
+}
+
+.cv-flow [data-route] {
+  stroke-opacity: 0.38;
+}
+
+.cv-flow__tile {
+  filter: drop-shadow(0 2px 3px rgb(20 30 55 / 12%));
+}
+
+.cv-flow__names,
+.cv-flow__status {
+  fill: var(--ink);
+  font: 600 13px/1 var(--font);
+  letter-spacing: -0.015em;
+}
+
+.cv-flow__status {
+  font-size: 12px;
+}
+
+.cv-flow__progress {
+  fill: currentColor;
 }
 
 .orch__svg {
