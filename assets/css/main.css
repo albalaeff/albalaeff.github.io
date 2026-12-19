@@ -2744,13 +2744,13 @@ main:has(> .section--mist:last-child) + .footer {
   }
 }
 
-/* ---------- Approach: playtest, coordinate, build, review ---------- */
+/* ---------- Approach: one idea, parallel branches, review ---------- */
 .approach {
   padding-block: clamp(72px, 8.5vw, 116px);
 }
 
-.approach .lead {
-  text-wrap: balance;
+.approach .h2 {
+  text-align: center;
 }
 
 @media (max-width: 400px) {
@@ -2760,24 +2760,41 @@ main:has(> .section--mist:last-child) + .footer {
 }
 
 .workflow {
-  --tile: clamp(52px, 16vw, 64px);
-  --wire: color-mix(in srgb, var(--link) 36%, transparent);
+  --tile: clamp(52px, 16vw, 72px);
+  --step-gap: 42px;
   position: relative;
-  margin-top: clamp(36px, 4vw, 52px);
+  margin-top: clamp(40px, 4vw, 56px);
+  isolation: isolate;
 }
 
-.workflow__route {
+.workflow:not(.is-drawn) .workflow__graph {
+  display: none;
+}
+
+.workflow__graph {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.workflow__feedback {
   display: none;
 }
 
 .workflow__steps {
   display: grid;
-  row-gap: 32px;
+  gap: var(--step-gap) 0;
 }
 
 .workflow__steps li {
   position: relative;
-  padding-left: calc(var(--tile) + 22px);
+  padding-left: calc(var(--tile) + 42px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(var(--tile) + 26px);
 }
 
 .workflow__steps p {
@@ -2786,21 +2803,28 @@ main:has(> .section--mist:last-child) + .footer {
   text-wrap: pretty;
 }
 
-.workflow__icon {
+.workflow__node {
   position: absolute;
-  inset: 0 auto auto 0;
-  display: grid;
-  place-items: center;
+  left: 22px;
+  top: 50%;
+  margin-top: calc(var(--tile) / -2);
   width: var(--tile);
   height: var(--tile);
-  border-radius: 25%;
-  background: #fff;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 6%), 0 3px 6px rgb(0 0 0 / 5%),
-    0 10px 24px rgb(20 52 98 / 12%);
 }
 
-.workflow__icon--alex,
-.workflow__icon--alex img {
+.workflow__icon {
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 25%;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 7%), 0 3px 6px rgb(0 0 0 / 6%),
+    0 10px 24px rgb(20 52 98 / 14%);
+}
+
+.workflow__icon--alex {
   border-radius: 50%;
 }
 
@@ -2810,21 +2834,12 @@ main:has(> .section--mist:last-child) + .footer {
   object-fit: cover;
 }
 
-.workflow__icon--dot::before {
-  content: "";
-  width: 74%;
-  height: 74%;
-  border-radius: 50%;
-  background:
-    radial-gradient(at 66% 15%, #c0fff7, transparent 47%),
-    radial-gradient(at 22% 32%, #48d5ff, transparent 53%),
-    radial-gradient(at 72% 75%, #6142fa, transparent 60%), #007aff;
-  box-shadow: inset 1px 2px 6px rgb(255 255 255 / 55%), 0 3px 10px rgb(23 118 255 / 18%);
+.workflow__icon--dot {
+  background: #191818;
 }
 
 .workflow__icon--codex {
-  background: #fff url("../img/codex.svg") center / cover no-repeat;
-  overflow: hidden;
+  background: #fff;
 }
 
 .workflow__icon--github {
@@ -2833,37 +2848,27 @@ main:has(> .section--mist:last-child) + .footer {
 
 .workflow__icon--github svg {
   width: 78%;
-  fill: #fff;
+  height: 78%;
 }
 
-/* Phone layout keeps the labels next to the diagram, with no horizontal scrolling. */
-@media (max-width: 879.98px) {
-  .workflow__steps li:not(:last-child)::before {
-    content: "";
-    position: absolute;
-    top: var(--tile);
-    left: calc(var(--tile) / 2 - 1px);
-    height: calc(100% - var(--tile) + 32px);
-    width: 2px;
-    background: var(--wire);
-  }
+.workflow__merged {
+  width: 36%;
+  position: absolute;
+  right: -7%;
+  bottom: -7%;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 12%));
+  transform: scale(0);
+}
 
-  .workflow__steps li:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    left: calc(var(--tile) / 2 - 4.5px);
-    bottom: -6px;
-    width: 9px;
-    height: 9px;
-    border: solid var(--link);
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg);
-  }
-
-  .workflow__steps li:nth-child(2)::before,
-  .workflow__steps li:nth-child(3)::before {
-    box-shadow: -10px 0 var(--wire), 10px 0 var(--wire);
-  }
+/* Straight connections remain available without JavaScript. */
+.workflow:not(.is-drawn) li:not(:last-child) .workflow__node::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: calc(var(--step-gap) + 26px);
+  width: 2px;
+  background: var(--hairline);
 }
 
 @media (min-width: 880px) {
@@ -2877,198 +2882,53 @@ main:has(> .section--mist:last-child) + .footer {
   }
 
   .workflow__steps li {
-    padding: calc(112px - var(--tile) / 2) clamp(10px, 1.15vw, 18px) 0;
+    display: block;
+    padding: calc(164px - var(--tile) / 2) clamp(10px, 1.15vw, 18px) 0;
   }
 
-  .workflow__icon {
+  .workflow__node {
     position: relative;
-    margin: 0 auto 26px;
+    inset: auto;
+    margin: 0 auto 56px;
   }
 
-  /* Edges run through the centres of four equal columns. */
-  .workflow__route {
-    display: block;
+  .workflow__steps p {
+    text-wrap: balance;
+  }
+
+  .workflow:not(.is-drawn) li:not(:last-child) .workflow__node::before {
+    top: 50%;
+    width: calc(min(100vw - 2 * var(--gutter), var(--max)) / 4);
+    height: 2px;
+    z-index: -1;
+  }
+
+  .workflow__feedback {
     position: absolute;
-    top: 0;
-    left: 12.5%;
-    width: 75%;
-    height: 160px;
-    pointer-events: none;
-  }
-
-  .workflow__route svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    fill: none;
-    stroke: var(--wire);
-    stroke-linejoin: round;
-    stroke-linecap: round;
-    stroke-width: 2;
-  }
-
-  .workflow__arrows {
-    stroke: var(--link);
-  }
-
-  .workflow__release {
-    position: absolute;
-    top: 16px;
+    top: 22px;
     left: 50%;
     transform: translate(-50%, -50%);
-    padding: 5px 16px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 15px;
     border-radius: 999px;
-    color: var(--link);
-    background: var(--paper);
-    box-shadow: inset 0 0 0 1px var(--wire);
-    font-size: 0.875rem;
     font-weight: 500;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
+    font-size: 0.9375rem;
+    color: var(--graphite);
+    background: var(--paper);
+    box-shadow: inset 0 0 0 1px var(--hairline);
   }
 
-  .workflow__signal {
-    display: none;
-  }
-}
-
-@media (min-width: 880px) and (prefers-reduced-motion: no-preference) {
-  .workflow__signal {
-    display: block;
-    stroke: var(--link);
-    stroke-width: 3;
-    stroke-dasharray: 4 104;
+  .workflow__feedback svg {
+    width: 17px;
+    height: 17px;
+    color: var(--link);
   }
 
-  .workflow__signal use {
-    animation: workflow-pass 7s ease-in-out infinite;
-  }
-
-  .workflow__signal use:nth-child(2),
-  .workflow__signal use:nth-child(3) {
-    animation-name: workflow-branch;
-  }
-
-  .workflow__signal use:last-child {
-    animation-name: workflow-return;
-  }
-}
-
-@keyframes workflow-pass {
-  0% { stroke-dashoffset: 5; }
-  55%, 100% { stroke-dashoffset: -101; }
-}
-
-@keyframes workflow-branch {
-  0%, 21% { stroke-dashoffset: 5; }
-  55%, 100% { stroke-dashoffset: -101; }
-}
-
-@keyframes workflow-return {
-  0%, 55% { stroke-dashoffset: 5; }
-  96%, 100% { stroke-dashoffset: -101; }
-}
-
-.schedule {
-  margin-top: clamp(32px, 4vw, 52px);
-  padding-inline: clamp(14px, 2.5vw, 32px);
-  border-radius: var(--radius-m);
-  background: var(--mist);
-}
-
-.schedule summary {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 2px 12px;
-  padding-block: 18px;
-  font-weight: 600;
-  list-style: none;
-  cursor: pointer;
-}
-
-@media (max-width: 359px) {
-  .schedule summary {
-    column-gap: 8px;
-    font-size: 1rem;
-  }
-
-  .schedule summary .small {
-    font-size: 0.8125rem;
-  }
-}
-
-.schedule summary::-webkit-details-marker {
-  display: none;
-}
-
-.schedule summary svg {
-  color: var(--link);
-  grid-row: 1 / 3;
-}
-
-.schedule summary .small {
-  grid-column: 2;
-  font-weight: 400;
-  text-wrap: balance;
-}
-
-.schedule summary::after {
-  content: "";
-  grid-area: 1 / 3 / 3 / 4;
-  width: 10px;
-  height: 10px;
-  margin-inline: 5px;
-  border: solid var(--link);
-  border-width: 0 2px 2px 0;
-  transform: translateY(-2px) rotate(45deg);
-}
-
-.schedule[open] summary::after {
-  transform: translateY(2px) rotate(225deg);
-}
-
-.schedule dl > div {
-  display: grid;
-  gap: 4px 20px;
-  padding-block: 16px;
-  border-top: 1px solid var(--hairline);
-  font-size: 1rem;
-}
-
-.schedule dt {
-  color: var(--link);
-  font-weight: 500;
-}
-
-.schedule dd {
-  color: var(--graphite);
-}
-
-.schedule strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-@media (min-width: 680px) {
-  .schedule summary {
-    grid-template-columns: auto 1fr auto auto;
-    column-gap: 16px;
-    padding-block: 22px;
-  }
-
-  .schedule summary .small {
-    grid-column: 3;
-  }
-
-  .schedule summary svg,
-  .schedule summary::after {
-    grid-area: auto;
-  }
-
-  .schedule dl > div {
-    grid-template-columns: 10em 1fr;
+  .workflow__feedback.is-active {
+    color: var(--link);
+    box-shadow: inset 0 0 0 1px currentColor, 0 0 20px rgb(0 122 255 / 18%);
   }
 }
 

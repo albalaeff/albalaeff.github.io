@@ -25,6 +25,7 @@ work/personal-exchange-bot.html  Bot case study
 404.html                         Not-found page (absolute paths on purpose)
 assets/css/main.css              All styles
 assets/js/main.js                Mobile menu, the photo and screenshot carousels, the chat demo
+assets/js/workflow.js            Animated workflow graph on the home page
 assets/img/                      Photos, certificate previews, the Everest screenshots, link-preview image (og.jpg)
 assets/docs/                     CV and certificates (PDF)
 assets/fonts/                    Inter (Latin subset)
@@ -80,10 +81,11 @@ to `main` through the GitHub API, and Pages publishes it about a minute later.
 - **After changing CSS or JS:** bump the `?v=` number in the `main.css` and `main.js` links
   of every page (`index.html`, `work/personal-exchange-bot.html`, `404.html`). GitHub Pages
   caches files for about 10 minutes, and the new number makes browsers load the fresh version.
-- **Approach:** the diagram and expandable schedule in `#approach` describe the Everest
-  workflow. The schedule is a snapshot. Update the text and counts when the jobs change.
-  The Codex icon comes from [Lobe Icons](https://github.com/lobehub/lobe-icons/blob/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/codex-color.svg)
-  ([MIT license](assets/img/codex-LICENSE.txt)). Both the icon and the portrait load locally.
+- **Approach:** the four steps in `#approach` describe the workflow. The graph in
+  `assets/js/workflow.js` connects the icons and stops when the section is off screen.
+  Dot, the Codex prompt and the Octocat are inline SVGs with animated parts.
+  The Codex shape is adapted from [Lobe Icons](https://github.com/lobehub/lobe-icons/blob/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/codex-color.svg)
+  ([MIT license](assets/img/codex-LICENSE.txt)). All artwork loads locally.
 - **Everest screenshots:** four screenshots of the Godot game for Windows
   ([Everest-Game](https://github.com/albalaeff/Everest-Game)), chosen by Alex (14 Dec 2026), in
   “In development”: crossing a crevasse, Pemba, a storm and the main menu. On phones they swipe
