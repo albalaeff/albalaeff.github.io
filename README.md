@@ -80,6 +80,10 @@ to `main` through the GitHub API, and Pages publishes it about a minute later.
 - **After changing CSS or JS:** bump the `?v=` number in the `main.css` and `main.js` links
   of every page (`index.html`, `work/personal-exchange-bot.html`, `404.html`). GitHub Pages
   caches files for about 10 minutes, and the new number makes browsers load the fresh version.
+- **Approach:** the diagram and expandable schedule in `#approach` describe the Everest
+  workflow. The schedule is a snapshot. Update the text and counts when the jobs change.
+  The Codex icon comes from [Lobe Icons](https://github.com/lobehub/lobe-icons/blob/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/codex-color.svg)
+  ([MIT license](assets/img/codex-LICENSE.txt)). Both the icon and the portrait load locally.
 - **Everest screenshots:** four screenshots of the Godot game for Windows
   ([Everest-Game](https://github.com/albalaeff/Everest-Game)), chosen by Alex (14 Dec 2026), in
   “In development”: crossing a crevasse, Pemba, a storm and the main menu. On phones they swipe
