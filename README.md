@@ -24,7 +24,8 @@ index.html                       Home page
 work/personal-exchange-bot.html  Bot case study
 404.html                         Not-found page (absolute paths on purpose)
 assets/css/main.css              All styles
-assets/js/main.js                Mobile menu, the photo and screenshot carousels, the chat demo
+assets/js/main.js                Mobile menu, the photo carousel, the chat demo
+assets/js/everest.js             Game screenshots, thumbnails and enlarged viewer
 assets/js/workflow.js            Animated workflow graph on the home page
 assets/img/                      Photos, certificate previews, the Everest screenshots, link-preview image (og.jpg)
 assets/docs/                     CV and certificates (PDF)
@@ -53,7 +54,7 @@ to `main` through the GitHub API, and Pages publishes it about a minute later.
   book's picture in “Reading now” (see Updating). Not editable
   here: the animated phone demo (its script lives in `assets/js/main.js`), the Godot logo in
   “In development”, `<head>` tags, layout and styles. The Everest screenshots are photos like
-  any other, but each comes in two sizes and three formats: replace them as Updating says.
+  any other. Use the instructions under Updating to keep the thumbnails and responsive images in sync.
 - **How saving works:** the editor finds each block's exact position in the HTML source
   (with [parse5](https://github.com/inikulin/parse5), bundled as `admin/parse5.js`) and
   replaces only that block, so a commit touches only the lines that changed. If the file
@@ -87,13 +88,13 @@ to `main` through the GitHub API, and Pages publishes it about a minute later.
   The AI engineering row reuses these marks alongside the Claude Code demo.
   The Codex shape is adapted from [Lobe Icons](https://github.com/lobehub/lobe-icons/blob/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/codex-color.svg)
   ([MIT license](assets/img/codex-LICENSE.txt)). All artwork loads locally.
-- **Everest screenshots:** four screenshots of the Godot game for Windows
-  ([Everest-Game](https://github.com/albalaeff/Everest-Game)), chosen by Alex (14 Dec 2026), in
-  “In development”: crossing a crevasse, Pemba, a storm and the main menu. On phones they swipe
-  one by one with page dots (`data-carousel` in `main.js`); from 760px the first is big over the
-  other three. Each is `assets/img/everest-<name>.avif` and `.webp` at 1920×1080 and
-  `-960` (960×540), plus a `.jpg` at 1920×1080 for old browsers. To change one, make all five
-  from a 16:9 picture under a new name, then change its `srcset`s, `src`, `alt` and caption.
+- **Everest screenshots** in “In development” show Kathmandu and the climb in
+  [Everest-Game](https://github.com/albalaeff/Everest-Game). The editor and browsers with
+  JavaScript disabled show all nine as a grid. The viewer builds its thumbnail strip from
+  the figures in `index.html`. To add a screenshot, copy a `.game__shot` figure and update
+  its scene, thumbnail, sources, dimensions, alt text and caption. Use a new filename under
+  `assets/img/everest-<name>` and preserve the original frame. Export AVIF and WebP at
+  native width and 960px (`-960`), a full-size JPEG and a 252px JPEG (`-thumb.jpg`).
 - **Godot logo:** the “Made with Godot” pill in “In development” carries the Godot logo by
   Andrea Calabró ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), inline SVG from
   [devicon](https://devicon.dev)).
