@@ -82,10 +82,15 @@ to `main` through the GitHub API, and Pages publishes it about a minute later.
 - **After changing CSS or JS:** bump the `?v=` number in the stylesheet or script links
   of every page (`index.html`, `work/personal-exchange-bot.html`, `404.html`). GitHub Pages
   caches files for about 10 minutes, and the new number makes browsers load the fresh version.
-- **Approach:** the four steps in `#approach` describe the workflow. The graph in
-  `assets/js/workflow.js` connects the icons and stops when the section is off screen.
-  Dot, the Codex prompt and the Octocat are inline SVGs with animated parts.
-  The AI engineering row reuses these marks alongside the Claude Code demo.
+- **Approach:** two graphs in `#approach`: Dot and Codex, then Claude on Everest. The text and
+  icons are in `index.html`; `assets/js/workflow.js` draws the links on a canvas, moves the marks
+  and stops each graph when it is off screen. A graph is a set of stops, routes and timings passed
+  to `createGraph`. Dot, the Codex prompt, the Octocat and the Claude Code agents are inline SVGs
+  with animated parts; the Claude spark is brought to life by `main.js` (`data-spark`).
+  The three cards name tasks that really ran in parallel in
+  [Everest-Game](https://github.com/albalaeff/Everest-Game) (#688, #684, #680); phones show the
+  agents without the names.
+  The AI engineering row reuses Dot, Codex and the Octocat alongside the Claude Code demo.
   The Codex shape is adapted from [Lobe Icons](https://github.com/lobehub/lobe-icons/blob/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/codex-color.svg)
   ([MIT license](assets/img/codex-LICENSE.txt)). All artwork loads locally.
 - **Everest screenshots** in “In development” show Kathmandu and the climb in

@@ -39,6 +39,7 @@
   --card: #ffffff;
   --raised: #ffffff;
   --label-ink: #004f9e;
+  --claude-ink: #b5532f;
 
   --font: -apple-system, BlinkMacSystemFont, "InterVariable", system-ui,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -64,6 +65,7 @@
     --card: #000000;
     --raised: #2c2c2e;
     --label-ink: #8cc4ff;
+    --claude-ink: #e88f6f;
   }
 }
 
@@ -2813,6 +2815,12 @@ main:has(> .section--mist:last-child) + .footer {
   display: none;
 }
 
+.workflow__title {
+  margin-top: clamp(88px, 9vw, 128px);
+  text-align: center;
+  text-wrap: balance;
+}
+
 .workflow__steps {
   display: grid;
   gap: var(--step-gap) 0;
@@ -2879,6 +2887,51 @@ main:has(> .section--mist:last-child) + .footer {
 .workflow__icon--github svg {
   width: 78%;
   height: 78%;
+}
+
+.workflow__icon--claude {
+  background: #d97757;
+  fill: #fdf8f3;
+}
+
+/* Claude's threads: small tiles on phones, cards with a name and progress from 880px */
+.workflow__slot {
+  --side: calc(var(--tile) * 0.52);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--side);
+  height: var(--side);
+  margin: calc(var(--side) / -2);
+}
+
+.workflow__slot:nth-child(1) { translate: -60% -62%; }
+.workflow__slot:nth-child(2) { translate: 0 62%; }
+.workflow__slot:nth-child(3) { translate: 60% -62%; }
+
+.workflow__card {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-radius: 30%;
+  background: var(--raised);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 7%), 0 3px 6px rgb(0 0 0 / 6%),
+    0 10px 24px rgb(98 52 20 / 14%);
+}
+
+.workflow__bot {
+  width: 64%;
+  overflow: visible;
+  fill: #d97757;
+}
+
+.workflow__eyes {
+  fill: var(--raised);
+}
+
+.workflow__task,
+.workflow__bar {
+  display: none;
 }
 
 .workflow__merged {
@@ -2959,6 +3012,72 @@ main:has(> .section--mist:last-child) + .footer {
   .workflow__feedback.is-active {
     color: var(--link);
     box-shadow: inset 0 0 0 1px currentColor, 0 0 20px rgb(0 122 255 / 18%);
+  }
+
+  /* Keep the longer names on one line in narrow columns */
+  .workflow--claude .workflow__steps .h3 {
+    font-size: clamp(1.125rem, 2.05vw, 1.3125rem);
+  }
+
+  .workflow--claude .workflow__feedback svg,
+  .workflow--claude .workflow__feedback.is-active {
+    color: var(--claude-ink);
+  }
+
+  .workflow--claude .workflow__feedback.is-active {
+    box-shadow: inset 0 0 0 1px currentColor, 0 0 20px rgb(217 119 87 / 24%);
+  }
+
+  .workflow__slot {
+    --side: 46px;
+    width: clamp(122px, 13.2vw, 152px);
+    margin-left: calc(clamp(122px, 13.2vw, 152px) / -2);
+  }
+
+  .workflow__slot:nth-child(1) { translate: 0 -60px; }
+  .workflow__slot:nth-child(2) { translate: 0; }
+  .workflow__slot:nth-child(3) { translate: 0 60px; }
+
+  .workflow__card {
+    grid-template-columns: 28px 1fr;
+    gap: 5px 11px;
+    align-content: center;
+    padding: 0 14px 0 12px;
+    border-radius: 14px;
+  }
+
+  .workflow__bot {
+    grid-row: 1 / 3;
+    width: 28px;
+  }
+
+  .workflow__task {
+    display: block;
+    justify-self: start;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .workflow__bar {
+    display: block;
+    width: 100%;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--hairline) 60%, transparent);
+  }
+
+  .workflow__bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #16b975;
+    transform-origin: left;
+  }
+
+  .is-running .workflow__bar span {
+    background: #d97757;
   }
 }
 
