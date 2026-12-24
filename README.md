@@ -95,7 +95,7 @@ to `main` through the GitHub API, and Pages publishes it about a minute later.
   ([MIT license](assets/img/codex-LICENSE.txt)). All artwork loads locally.
 - **Everest screenshots** in “In development” show Kathmandu and the climb in
   [Everest-Game](https://github.com/albalaeff/Everest-Game). The editor and browsers with
-  JavaScript disabled show all nine as a grid. The viewer builds its thumbnail strip from
+  JavaScript disabled show all of them as a grid. The viewer builds its thumbnail strip from
   the figures in `index.html`. To add a screenshot, copy a `.game__shot` figure and update
   its scene, thumbnail, sources, dimensions, alt text and caption. Use a new filename under
   `assets/img/everest-<name>` and preserve the original frame. Export AVIF and WebP at
