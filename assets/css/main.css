@@ -4036,6 +4036,13 @@ main:has(> .section--mist:last-child) + .footer {
   opacity: 0.78;
 }
 
+/* Keep the whole strip in view where there is no touch scrolling. */
+@media (min-width: 880px) {
+  .game__thumbs button {
+    flex-basis: 54px;
+  }
+}
+
 .game__thumbs img {
   position: absolute;
   inset: 0;
