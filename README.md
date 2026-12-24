@@ -82,15 +82,16 @@ to `main` through the GitHub API, and Pages publishes it about a minute later.
 - **After changing CSS or JS:** bump the `?v=` number in the stylesheet or script links
   of every page (`index.html`, `work/personal-exchange-bot.html`, `404.html`). GitHub Pages
   caches files for about 10 minutes, and the new number makes browsers load the fresh version.
-- **Approach:** two graphs in `#approach`: Dot and Codex, then Claude on Everest. The text and
-  icons are in `index.html`; `assets/js/workflow.js` draws the links on a canvas, moves the marks
-  and stops each graph when it is off screen. A graph is a set of stops, routes and timings passed
-  to `createGraph`. Dot, the Codex prompt, the Octocat and the Claude Code agents are inline SVGs
-  with animated parts; the Claude spark is brought to life by `main.js` (`data-spark`).
-  The three cards name tasks that really ran in parallel in
-  [Everest-Game](https://github.com/albalaeff/Everest-Game) (#688, #684, #680); phones show the
-  agents without the names.
-  The AI engineering row reuses Dot, Codex and the Octocat alongside the Claude Code demo.
+- **Approach** shows one workflow in `#approach`. A playtest leads to two parallel paths,
+  Dot to Codex and Claude to Claude Code. Both meet at GitHub and return to the next playtest.
+  The four steps, icons and pause button live in `index.html`. The canvas in
+  `assets/js/workflow.js` follows the tiles as the layout changes. Keep the stops and threads
+  in the same order as the HTML. The button also pauses the Claude spark in `main.js`.
+  Reduced motion shows the finished diagram. The animation stops off screen, except for the
+  shared Dot, Codex and Octocat marks when the AI engineering row is visible.
+  The three Claude Code tasks ran in parallel in
+  [Everest-Game](https://github.com/albalaeff/Everest-Game) (#688, #684, #680).
+  Phones show the agents without the task names.
   The Codex shape is adapted from [Lobe Icons](https://github.com/lobehub/lobe-icons/blob/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/codex-color.svg)
   ([MIT license](assets/img/codex-LICENSE.txt)). All artwork loads locally.
 - **Everest screenshots** in “In development” show Kathmandu and the climb in

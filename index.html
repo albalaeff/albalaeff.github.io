@@ -26,7 +26,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/main.css?v=20261224-2">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261224-3">
 
   <script type="application/ld+json">
   {
@@ -237,224 +237,193 @@
       <div class="wrap">
         <h2 class="h2" id="approach-title">How I build with AI.</h2>
 
-        <div class="workflow workflow--codex">
-          <canvas class="workflow__graph" aria-hidden="true"></canvas>
-          <div class="workflow__feedback" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 3 10l5 5M3 10h11a6 6 0 0 1 6 6v3"/></svg>
-            Review &amp; feedback
+        <div class="workflow">
+          <div class="workflow__feedback">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 10l5 5M3 10h11a6 6 0 0 1 6 6v3"/></svg>
+            <span>Playtest &amp; feedback</span>
+            <button type="button" class="workflow__toggle" aria-label="Pause workflow animation" hidden>
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="16" cy="16" r="14" fill="none" stroke="var(--hairline)" stroke-width="2"/>
+                <circle class="workflow__progress" cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" pathLength="1" transform="rotate(-90 16 16)"/>
+                <path class="workflow__pause" d="M13 11v10m6-10v10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                <path class="workflow__play" d="M12.5 9.5 23 16 12.5 22.5Z" fill="currentColor"/>
+              </svg>
+            </button>
           </div>
-          <ol class="workflow__steps" role="list">
-            <li>
-              <div class="workflow__node" aria-hidden="true">
-                <picture class="workflow__icon workflow__icon--alex">
-                  <source type="image/avif" srcset="assets/img/portrait-phone.avif">
-                  <source type="image/webp" srcset="assets/img/portrait-phone.webp">
-                  <img src="assets/img/portrait-phone.jpg" width="640" height="640" loading="lazy" decoding="async" alt="">
-                </picture>
-              </div>
-              <h3 class="h3">I set the goal</h3>
-              <p>I set the rules, configure the agents, and establish limitations.</p>
-            </li>
-            <li>
-              <div class="workflow__node" aria-hidden="true">
-                <svg class="workflow__icon workflow__icon--dot" viewBox="0 0 100 100" focusable="false">
-                  <defs>
-                    <radialGradient id="dot-plush" cx=".35" cy=".2" r=".83">
-                      <stop stop-color="#fff"/><stop offset=".46" stop-color="#f8f8fb"/>
-                      <stop offset=".8" stop-color="#dfdfe5"/><stop offset="1" stop-color="#aba9b2"/>
-                    </radialGradient>
-                    <radialGradient id="dot-tuft" cx=".47" cy=".36" r=".65">
-                      <stop stop-color="#fff" stop-opacity=".85"/><stop offset=".6" stop-color="#fff" stop-opacity=".18"/>
-                      <stop offset="1" stop-color="#827f8e" stop-opacity=".26"/>
-                    </radialGradient>
-                    <radialGradient id="dot-eye" cx=".32" cy=".2" r=".82">
-                      <stop stop-color="#48464e"/><stop offset=".55" stop-color="#171619"/><stop offset="1" stop-color="#060609"/>
-                    </radialGradient>
-                    <filter id="dot-fleece" color-interpolation-filters="sRGB">
-                      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="12"/>
-                      <feColorMatrix type="saturate" values="0"/>
-                      <feComposite in2="SourceGraphic" operator="in"/>
-                    </filter>
-                    <path id="dot-shape" d="M27 29C30 15 46 7 57 19C71 15 83 26 80 42C92 51 86 69 72 71C68 85 53 92 42 80C26 84 16 73 19 58C8 49 12 32 27 29Z"/>
-                  </defs>
-                  <g id="dot-mark" data-plush>
-                    <use href="#dot-shape" fill="url(#dot-plush)"/>
-                    <g fill="url(#dot-tuft)">
-                      <circle cx="42" cy="30" r="15.5" opacity=".34"/>
-                      <circle cx="64" cy="35" r="16" opacity=".27"/>
-                      <circle cx="30" cy="46" r="16" opacity=".32"/>
-                      <circle cx="69" cy="55" r="16.5" opacity=".25"/>
-                      <circle cx="35" cy="64" r="16" opacity=".36"/>
-                      <circle cx="55" cy="70" r="16" opacity=".32"/>
-                    </g>
-                    <use href="#dot-shape" fill="#fff" filter="url(#dot-fleece)" opacity=".16"/>
-                    <g data-gaze>
-                      <g data-eyes fill="url(#dot-eye)">
-                        <ellipse cx="42.5" cy="43" rx="3.9" ry="5.9"/>
-                        <ellipse cx="57.5" cy="43" rx="3.9" ry="5.9"/>
-                        <g fill="#fff" opacity=".68"><circle cx="41.4" cy="40.4" r=".8"/><circle cx="56.4" cy="40.4" r=".8"/></g>
-                      </g>
-                    </g>
-                  </g>
-                </svg>
-              </div>
-              <h3 class="h3">Dot coordinates</h3>
-              <p>Dot picks up ready issues, assigns tasks and distributes them among agents in small sessions to avoid large context windows</p>
-            </li>
-            <li>
-              <div class="workflow__node" aria-hidden="true">
-                <svg class="workflow__icon workflow__icon--codex" viewBox="0 0 24 24" focusable="false">
-                  <defs>
-                    <linearGradient id="codex-sky" x1="0" x2="0" y1="0" y2="1">
-                      <stop stop-color="#b1a7ff"/><stop offset=".5" stop-color="#7a9dff"/><stop offset="1" stop-color="#3941ff"/>
-                    </linearGradient>
-                  </defs>
-                  <g id="codex-mark">
-                    <path data-cloud fill="url(#codex-sky)" d="M9.064 3.344a4.578 4.578 0 012.285-.312c1 .115 1.891.54 2.673 1.275.01.01.024.017.037.021a.09.09 0 00.043 0 4.55 4.55 0 013.046.275l.047.022.116.057a4.581 4.581 0 012.188 2.399c.209.51.313 1.041.315 1.595a4.24 4.24 0 01-.134 1.223.123.123 0 00.03.115c.594.607.988 1.33 1.183 2.17.289 1.425-.007 2.71-.887 3.854l-.136.166a4.548 4.548 0 01-2.201 1.388.123.123 0 00-.081.076c-.191.551-.383 1.023-.74 1.494-.9 1.187-2.222 1.846-3.711 1.838-1.187-.006-2.239-.44-3.157-1.302a.107.107 0 00-.105-.024c-.388.125-.78.143-1.204.138a4.441 4.441 0 01-1.945-.466 4.544 4.544 0 01-1.61-1.335c-.152-.202-.303-.392-.414-.617a5.81 5.81 0 01-.37-.961 4.582 4.582 0 01-.014-2.298.124.124 0 00.006-.056.085.085 0 00-.027-.048 4.467 4.467 0 01-1.034-1.651 3.896 3.896 0 01-.251-1.192 5.189 5.189 0 01.141-1.6c.337-1.112.982-1.985 1.933-2.618.212-.141.413-.251.601-.33.215-.089.43-.164.646-.227a.098.098 0 00.065-.066 4.51 4.51 0 01.829-1.615 4.535 4.535 0 011.837-1.388z"/>
-                    <g stroke="#fff" fill="none" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round">
-                      <path data-prompt d="M7.91 9.55 9.36 12.08 7.91 14.54"/>
-                      <path data-cursor d="M12.55 14.54H16.18"/>
-                    </g>
-                  </g>
-                </svg>
-              </div>
-              <h3 class="h3">Codex builds</h3>
-              <p>Code agent sessions perform the work</p>
-            </li>
-            <li>
-              <div class="workflow__node" aria-hidden="true">
-                <span class="workflow__icon workflow__icon--github">
-                  <svg viewBox="0 0 100 100" focusable="false">
-                    <g id="github-cat">
-                      <circle cx="50" cy="50" r="47.5" fill="#fff"/>
-                      <g fill="#1d1d1f">
-                        <path data-tail d="M41 85C25 88 25 83 20 76C17 72 13 71 15 70C19 68 23 73 25 75C31 82 35 79 42 78Z"/>
-                        <path d="M38 99V82Q38 75 43 70V59H57V70Q62 75 62 82V99Z"/>
-                        <g data-octocat>
-                          <path data-ear-left d="M25 42C23 36 22 22 26 23Q33 24 44 32Z"/>
-                          <path data-ear-right d="M75 42C77 36 78 22 74 23Q67 24 56 32Z"/>
-                          <path d="M20 49C20 33 32 26.5 50 26.5S80 33 80 49C80 66 69 72.8 50 72.8S20 66 20 49Z"/>
+          <div class="workflow__diagram">
+            <canvas class="workflow__graph" aria-hidden="true"></canvas>
+            <ol class="workflow__steps" role="list">
+              <li>
+                <div class="workflow__nodes" aria-hidden="true">
+                  <div class="workflow__node" data-node="alex">
+                    <picture class="workflow__icon workflow__icon--alex">
+                      <source type="image/avif" srcset="assets/img/portrait-phone.avif">
+                      <source type="image/webp" srcset="assets/img/portrait-phone.webp">
+                      <img src="assets/img/portrait-phone.jpg" width="640" height="640" loading="lazy" decoding="async" alt="">
+                    </picture>
+                    <span class="workflow__name">Aleksandr</span>
+                  </div>
+                </div>
+                <h3 class="h3">I set the goal</h3>
+                <p>For Everest, I play each Windows build and set the scope of the next fix.</p>
+              </li>
+              <li>
+                <div class="workflow__nodes" aria-hidden="true">
+                  <div class="workflow__node" data-node="dot">
+                    <svg class="workflow__icon workflow__icon--dot" viewBox="0 0 100 100" focusable="false">
+                      <defs>
+                        <radialGradient id="dot-plush" cx=".35" cy=".2" r=".83">
+                          <stop stop-color="#fff"/><stop offset=".46" stop-color="#f8f8fb"/>
+                          <stop offset=".8" stop-color="#dfdfe5"/><stop offset="1" stop-color="#aba9b2"/>
+                        </radialGradient>
+                        <radialGradient id="dot-tuft" cx=".47" cy=".36" r=".65">
+                          <stop stop-color="#fff" stop-opacity=".85"/><stop offset=".6" stop-color="#fff" stop-opacity=".18"/>
+                          <stop offset="1" stop-color="#827f8e" stop-opacity=".26"/>
+                        </radialGradient>
+                        <radialGradient id="dot-eye" cx=".32" cy=".2" r=".82">
+                          <stop stop-color="#48464e"/><stop offset=".55" stop-color="#171619"/><stop offset="1" stop-color="#060609"/>
+                        </radialGradient>
+                        <filter id="dot-fleece" color-interpolation-filters="sRGB">
+                          <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="12"/>
+                          <feColorMatrix type="saturate" values="0"/>
+                          <feComposite in2="SourceGraphic" operator="in"/>
+                        </filter>
+                        <path id="dot-shape" d="M27 29C30 15 46 7 57 19C71 15 83 26 80 42C92 51 86 69 72 71C68 85 53 92 42 80C26 84 16 73 19 58C8 49 12 32 27 29Z"/>
+                      </defs>
+                      <g id="dot-mark" data-plush>
+                        <use href="#dot-shape" fill="url(#dot-plush)"/>
+                        <g fill="url(#dot-tuft)">
+                          <circle cx="42" cy="30" r="15.5" opacity=".34"/>
+                          <circle cx="64" cy="35" r="16" opacity=".27"/>
+                          <circle cx="30" cy="46" r="16" opacity=".32"/>
+                          <circle cx="69" cy="55" r="16.5" opacity=".25"/>
+                          <circle cx="35" cy="64" r="16" opacity=".36"/>
+                          <circle cx="55" cy="70" r="16" opacity=".32"/>
+                        </g>
+                        <use href="#dot-shape" fill="#fff" filter="url(#dot-fleece)" opacity=".16"/>
+                        <g data-gaze>
+                          <g data-eyes fill="url(#dot-eye)">
+                            <ellipse cx="42.5" cy="43" rx="3.9" ry="5.9"/>
+                            <ellipse cx="57.5" cy="43" rx="3.9" ry="5.9"/>
+                            <g fill="#fff" opacity=".68"><circle cx="41.4" cy="40.4" r=".8"/><circle cx="56.4" cy="40.4" r=".8"/></g>
+                          </g>
                         </g>
                       </g>
-                    </g>
-                  </svg>
-                </span>
-                <svg class="workflow__merged" viewBox="0 0 32 32" fill="none" stroke-width="2.5">
-                  <circle cx="16" cy="16" r="14" fill="#159963" stroke="var(--paper)"/>
-                  <path d="m9.5 16 4.5 4.5 8.5-9" pathLength="1" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <h3 class="h3">GitHub checks</h3>
-              <p>GitHub Actions runs tests. Dot reviews each pull request and merges it when ready.</p>
-            </li>
-          </ol>
-        </div>
-
-        <h3 class="h2 h2--sm workflow__title">How I build Everest with Claude.</h3>
-
-        <div class="workflow workflow--claude">
-          <canvas class="workflow__graph" aria-hidden="true"></canvas>
-          <div class="workflow__feedback" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19 9.6 5l4.4 8 2.2-3.4L21.5 19ZM7 10.6l2.6 1.5L12.3 10"/></svg>
-            New Windows build
+                    </svg>
+                    <span class="workflow__name">Dot</span>
+                  </div>
+                  <div class="workflow__node" data-node="claude">
+                    <svg class="workflow__icon workflow__icon--claude" viewBox="0 0 128 128" focusable="false">
+                      <g data-core><path data-spark transform="translate(64 64) scale(.72) translate(-61.5 -59.5)" d="m25.144 85.096 25.159-14.118.421-1.23-.421-.68h-1.23l-4.21-.26-14.377-.388-12.466-.518-12.078-.648-3.044-.648-2.85-3.755.292-1.879 2.558-1.716 3.659.324 8.095.55 12.143.842 8.807.519 13.05 1.36h2.072l.292-.842-.713-.518-.55-.519-12.564-8.516-13.6-9.002-7.123-5.18-3.853-2.623-1.943-2.461-.842-5.375 3.497-3.853 4.695.323 1.198.324 4.76 3.659 10.168 7.869 13.276 9.779 1.943 1.619.777-.55.097-.39-.875-1.457-7.22-13.049-7.707-13.276-3.432-5.504-.907-3.304c-.323-1.36-.55-2.492-.55-3.885L33.53.712 35.73 0l5.311.713 2.235 1.942 3.302 7.545 5.343 11.884 8.29 16.158 2.428 4.792 1.295 4.436.486 1.36h.842v-.777l.68-9.099 1.263-11.172 1.23-14.377.421-4.047L70.864 4.5l3.983-2.623 3.109 1.49 2.558 3.658-.356 2.364-1.522 9.876-2.979 15.478-1.943 10.362h1.133l1.296-1.295 5.245-6.962 8.808-11.01 3.886-4.37 4.533-4.825 2.914-2.3h5.505l4.047 6.023-1.813 6.218-5.666 7.188-4.696 6.087-6.735 9.067-4.21 7.253.39.583 1.003-.097 15.219-3.238 8.224-1.49 9.811-1.683 4.437 2.072.485 2.105-1.748 4.306-10.491 2.59-12.305 2.461-18.328 4.34-.226.162.259.323 8.257.778 3.53.194h8.645l16.093 1.198 4.21 2.784 2.525 3.4-.421 2.59-6.476 3.304-8.743-2.073-20.4-4.857-6.993-1.749h-.972v.583l5.829 5.7 10.685 9.649 13.373 12.434.68 3.076-1.716 2.429-1.813-.26-11.754-8.84-4.534-3.982-10.264-8.646h-.68v.907l2.364 3.465 12.499 18.78.647 5.764-.906 1.878-3.238 1.133-3.562-.647-7.318-10.265-7.545-11.56-6.087-10.361-.745.421-3.595 38.694-1.683 1.975-3.886 1.49-3.238-2.46-1.716-3.984 1.716-7.868 2.072-10.265 1.684-8.16 1.522-10.135.906-3.368-.064-.226-.745.097-7.642 10.492-11.624 15.704-9.197 9.843-2.201.875-3.82-1.976.355-3.53 2.137-3.14 12.726-16.19 7.674-10.038 4.954-5.796-.033-.842h-.29L22.066 98.987l-6.023.777-2.59-2.429.324-3.982 1.23-1.296 10.168-6.994Z"/></g>
+                    </svg>
+                    <span class="workflow__name">Claude</span>
+                  </div>
+                </div>
+                <h3 class="h3">Task assignment</h3>
+                <p>Dot assigns issues to Codex in short sessions. Claude opens one thread per task.</p>
+              </li>
+              <li>
+                <div class="workflow__nodes" aria-hidden="true">
+                  <div class="workflow__node" data-node="codex">
+                    <svg class="workflow__icon workflow__icon--codex" viewBox="0 0 24 24" focusable="false">
+                      <defs>
+                        <linearGradient id="codex-sky" x1="0" x2="0" y1="0" y2="1">
+                          <stop stop-color="#b1a7ff"/><stop offset=".5" stop-color="#7a9dff"/><stop offset="1" stop-color="#3941ff"/>
+                        </linearGradient>
+                      </defs>
+                      <g id="codex-mark">
+                        <path data-cloud fill="url(#codex-sky)" d="M9.064 3.344a4.578 4.578 0 012.285-.312c1 .115 1.891.54 2.673 1.275.01.01.024.017.037.021a.09.09 0 00.043 0 4.55 4.55 0 013.046.275l.047.022.116.057a4.581 4.581 0 012.188 2.399c.209.51.313 1.041.315 1.595a4.24 4.24 0 01-.134 1.223.123.123 0 00.03.115c.594.607.988 1.33 1.183 2.17.289 1.425-.007 2.71-.887 3.854l-.136.166a4.548 4.548 0 01-2.201 1.388.123.123 0 00-.081.076c-.191.551-.383 1.023-.74 1.494-.9 1.187-2.222 1.846-3.711 1.838-1.187-.006-2.239-.44-3.157-1.302a.107.107 0 00-.105-.024c-.388.125-.78.143-1.204.138a4.441 4.441 0 01-1.945-.466 4.544 4.544 0 01-1.61-1.335c-.152-.202-.303-.392-.414-.617a5.81 5.81 0 01-.37-.961 4.582 4.582 0 01-.014-2.298.124.124 0 00.006-.056.085.085 0 00-.027-.048 4.467 4.467 0 01-1.034-1.651 3.896 3.896 0 01-.251-1.192 5.189 5.189 0 01.141-1.6c.337-1.112.982-1.985 1.933-2.618.212-.141.413-.251.601-.33.215-.089.43-.164.646-.227a.098.098 0 00.065-.066 4.51 4.51 0 01.829-1.615 4.535 4.535 0 011.837-1.388z"/>
+                        <g stroke="#fff" fill="none" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round">
+                          <path data-prompt d="M7.91 9.55 9.36 12.08 7.91 14.54"/>
+                          <path data-cursor d="M12.55 14.54H16.18"/>
+                        </g>
+                      </g>
+                    </svg>
+                    <span class="workflow__name">Codex</span>
+                  </div>
+                  <div class="workflow__threads">
+                    <div class="workflow__slot">
+                      <div class="workflow__card">
+                        <svg class="workflow__bot" viewBox="0 0 128 128" focusable="false">
+                          <g data-bot>
+                            <path data-leg d="M23.9 86H32V104H23.9Z"/><path data-leg d="M39.9 86H48V104H39.9Z"/>
+                            <path data-leg d="M80 86H88.1V104H80Z"/><path data-leg d="M96 86H104.1V104H96Z"/>
+                            <path data-arm-left d="M0 55.7H18V72.3H0Z"/><path data-arm-right d="M110 55.7H128V72.3H110Z"/>
+                            <path d="M16 24H112V88.4H16Z"/>
+                            <path data-look class="workflow__eyes" d="M32 40.5H39.9V55.7H32ZM88.1 40.5H96V55.7H88.1Z"/>
+                          </g>
+                        </svg>
+                        <span class="workflow__task">Vehicles</span>
+                        <span class="workflow__bar"><span data-bar></span></span>
+                      </div>
+                    </div>
+                    <div class="workflow__slot">
+                      <div class="workflow__card">
+                        <svg class="workflow__bot" viewBox="0 0 128 128" focusable="false">
+                          <g data-bot>
+                            <path data-leg d="M23.9 86H32V104H23.9Z"/><path data-leg d="M39.9 86H48V104H39.9Z"/>
+                            <path data-leg d="M80 86H88.1V104H80Z"/><path data-leg d="M96 86H104.1V104H96Z"/>
+                            <path data-arm-left d="M0 55.7H18V72.3H0Z"/><path data-arm-right d="M110 55.7H128V72.3H110Z"/>
+                            <path d="M16 24H112V88.4H16Z"/>
+                            <path data-look class="workflow__eyes" d="M32 40.5H39.9V55.7H32ZM88.1 40.5H96V55.7H88.1Z"/>
+                          </g>
+                        </svg>
+                        <span class="workflow__task">Shops</span>
+                        <span class="workflow__bar"><span data-bar></span></span>
+                      </div>
+                    </div>
+                    <div class="workflow__slot">
+                      <div class="workflow__card">
+                        <svg class="workflow__bot" viewBox="0 0 128 128" focusable="false">
+                          <g data-bot>
+                            <path data-leg d="M23.9 86H32V104H23.9Z"/><path data-leg d="M39.9 86H48V104H39.9Z"/>
+                            <path data-leg d="M80 86H88.1V104H80Z"/><path data-leg d="M96 86H104.1V104H96Z"/>
+                            <path data-arm-left d="M0 55.7H18V72.3H0Z"/><path data-arm-right d="M110 55.7H128V72.3H110Z"/>
+                            <path d="M16 24H112V88.4H16Z"/>
+                            <path data-look class="workflow__eyes" d="M32 40.5H39.9V55.7H32ZM88.1 40.5H96V55.7H88.1Z"/>
+                          </g>
+                        </svg>
+                        <span class="workflow__task">Crowds</span>
+                        <span class="workflow__bar"><span data-bar></span></span>
+                      </div>
+                    </div>
+                    <span class="workflow__name">Claude Code</span>
+                  </div>
+                </div>
+                <h3 class="h3">Parallel builds</h3>
+                <p>Codex writes and tests code. Claude Code agents check each change in the game.</p>
+              </li>
+              <li>
+                <div class="workflow__nodes" aria-hidden="true">
+                  <div class="workflow__node" data-node="github">
+                    <span class="workflow__icon workflow__icon--github">
+                      <svg viewBox="0 0 100 100" focusable="false">
+                        <g id="github-cat">
+                          <circle cx="50" cy="50" r="47.5" fill="#fff"/>
+                          <g fill="#1d1d1f">
+                            <path data-tail d="M41 85C25 88 25 83 20 76C17 72 13 71 15 70C19 68 23 73 25 75C31 82 35 79 42 78Z"/>
+                            <path d="M38 99V82Q38 75 43 70V59H57V70Q62 75 62 82V99Z"/>
+                            <g data-octocat>
+                              <path data-ear-left d="M25 42C23 36 22 22 26 23Q33 24 44 32Z"/>
+                              <path data-ear-right d="M75 42C77 36 78 22 74 23Q67 24 56 32Z"/>
+                              <path d="M20 49C20 33 32 26.5 50 26.5S80 33 80 49C80 66 69 72.8 50 72.8S20 66 20 49Z"/>
+                            </g>
+                          </g>
+                        </g>
+                      </svg>
+                    </span>
+                    <svg class="workflow__merged" viewBox="0 0 32 32" fill="none" stroke-width="2.5">
+                      <circle cx="16" cy="16" r="14" fill="#159963" stroke="var(--paper)"/>
+                      <path d="m9.5 16 4.5 4.5 8.5-9" pathLength="1" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="workflow__name">GitHub</span>
+                  </div>
+                </div>
+                <h3 class="h3">Review and merge</h3>
+                <p>GitHub Actions runs tests. Dot or Claude reviews each change before merging it.</p>
+              </li>
+            </ol>
           </div>
-          <ol class="workflow__steps" role="list">
-            <li>
-              <div class="workflow__node" aria-hidden="true">
-                <picture class="workflow__icon workflow__icon--alex">
-                  <source type="image/avif" srcset="assets/img/portrait-phone.avif">
-                  <source type="image/webp" srcset="assets/img/portrait-phone.webp">
-                  <img src="assets/img/portrait-phone.jpg" width="640" height="640" loading="lazy" decoding="async" alt="">
-                </picture>
-              </div>
-              <h4 class="h3">I give feedback</h4>
-              <p>I play the latest build and tell Claude what to add or fix.</p>
-            </li>
-            <li>
-              <div class="workflow__node" aria-hidden="true">
-                <svg class="workflow__icon workflow__icon--claude" viewBox="0 0 128 128" focusable="false">
-                  <g data-core><path data-spark transform="translate(64 64) scale(.72) translate(-61.5 -59.5)" d="m25.144 85.096 25.159-14.118.421-1.23-.421-.68h-1.23l-4.21-.26-14.377-.388-12.466-.518-12.078-.648-3.044-.648-2.85-3.755.292-1.879 2.558-1.716 3.659.324 8.095.55 12.143.842 8.807.519 13.05 1.36h2.072l.292-.842-.713-.518-.55-.519-12.564-8.516-13.6-9.002-7.123-5.18-3.853-2.623-1.943-2.461-.842-5.375 3.497-3.853 4.695.323 1.198.324 4.76 3.659 10.168 7.869 13.276 9.779 1.943 1.619.777-.55.097-.39-.875-1.457-7.22-13.049-7.707-13.276-3.432-5.504-.907-3.304c-.323-1.36-.55-2.492-.55-3.885L33.53.712 35.73 0l5.311.713 2.235 1.942 3.302 7.545 5.343 11.884 8.29 16.158 2.428 4.792 1.295 4.436.486 1.36h.842v-.777l.68-9.099 1.263-11.172 1.23-14.377.421-4.047L70.864 4.5l3.983-2.623 3.109 1.49 2.558 3.658-.356 2.364-1.522 9.876-2.979 15.478-1.943 10.362h1.133l1.296-1.295 5.245-6.962 8.808-11.01 3.886-4.37 4.533-4.825 2.914-2.3h5.505l4.047 6.023-1.813 6.218-5.666 7.188-4.696 6.087-6.735 9.067-4.21 7.253.39.583 1.003-.097 15.219-3.238 8.224-1.49 9.811-1.683 4.437 2.072.485 2.105-1.748 4.306-10.491 2.59-12.305 2.461-18.328 4.34-.226.162.259.323 8.257.778 3.53.194h8.645l16.093 1.198 4.21 2.784 2.525 3.4-.421 2.59-6.476 3.304-8.743-2.073-20.4-4.857-6.993-1.749h-.972v.583l5.829 5.7 10.685 9.649 13.373 12.434.68 3.076-1.716 2.429-1.813-.26-11.754-8.84-4.534-3.982-10.264-8.646h-.68v.907l2.364 3.465 12.499 18.78.647 5.764-.906 1.878-3.238 1.133-3.562-.647-7.318-10.265-7.545-11.56-6.087-10.361-.745.421-3.595 38.694-1.683 1.975-3.886 1.49-3.238-2.46-1.716-3.984 1.716-7.868 2.072-10.265 1.684-8.16 1.522-10.135.906-3.368-.064-.226-.745.097-7.642 10.492-11.624 15.704-9.197 9.843-2.201.875-3.82-1.976.355-3.53 2.137-3.14 12.726-16.19 7.674-10.038 4.954-5.796-.033-.842h-.29L22.066 98.987l-6.023.777-2.59-2.429.324-3.982 1.23-1.296 10.168-6.994Z"/></g>
-                </svg>
-              </div>
-              <h4 class="h3">Claude coordinates</h4>
-              <p>Claude opens a separate thread for each task, so several run at once.</p>
-            </li>
-            <li>
-              <div class="workflow__node workflow__node--threads" aria-hidden="true">
-                <div class="workflow__slot">
-                  <div class="workflow__card">
-                    <svg class="workflow__bot" viewBox="0 0 128 128" focusable="false">
-                      <g data-bot>
-                        <path data-leg d="M23.9 86H32V104H23.9Z"/><path data-leg d="M39.9 86H48V104H39.9Z"/>
-                        <path data-leg d="M80 86H88.1V104H80Z"/><path data-leg d="M96 86H104.1V104H96Z"/>
-                        <path data-arm-left d="M0 55.7H18V72.3H0Z"/><path data-arm-right d="M110 55.7H128V72.3H110Z"/>
-                        <path d="M16 24H112V88.4H16Z"/>
-                        <path data-look class="workflow__eyes" d="M32 40.5H39.9V55.7H32ZM88.1 40.5H96V55.7H88.1Z"/>
-                      </g>
-                    </svg>
-                    <span class="workflow__task">Vehicles</span>
-                    <span class="workflow__bar"><span data-bar></span></span>
-                  </div>
-                </div>
-                <div class="workflow__slot">
-                  <div class="workflow__card">
-                    <svg class="workflow__bot" viewBox="0 0 128 128" focusable="false">
-                      <g data-bot>
-                        <path data-leg d="M23.9 86H32V104H23.9Z"/><path data-leg d="M39.9 86H48V104H39.9Z"/>
-                        <path data-leg d="M80 86H88.1V104H80Z"/><path data-leg d="M96 86H104.1V104H96Z"/>
-                        <path data-arm-left d="M0 55.7H18V72.3H0Z"/><path data-arm-right d="M110 55.7H128V72.3H110Z"/>
-                        <path d="M16 24H112V88.4H16Z"/>
-                        <path data-look class="workflow__eyes" d="M32 40.5H39.9V55.7H32ZM88.1 40.5H96V55.7H88.1Z"/>
-                      </g>
-                    </svg>
-                    <span class="workflow__task">Shops</span>
-                    <span class="workflow__bar"><span data-bar></span></span>
-                  </div>
-                </div>
-                <div class="workflow__slot">
-                  <div class="workflow__card">
-                    <svg class="workflow__bot" viewBox="0 0 128 128" focusable="false">
-                      <g data-bot>
-                        <path data-leg d="M23.9 86H32V104H23.9Z"/><path data-leg d="M39.9 86H48V104H39.9Z"/>
-                        <path data-leg d="M80 86H88.1V104H80Z"/><path data-leg d="M96 86H104.1V104H96Z"/>
-                        <path data-arm-left d="M0 55.7H18V72.3H0Z"/><path data-arm-right d="M110 55.7H128V72.3H110Z"/>
-                        <path d="M16 24H112V88.4H16Z"/>
-                        <path data-look class="workflow__eyes" d="M32 40.5H39.9V55.7H32ZM88.1 40.5H96V55.7H88.1Z"/>
-                      </g>
-                    </svg>
-                    <span class="workflow__task">Crowds</span>
-                    <span class="workflow__bar"><span data-bar></span></span>
-                  </div>
-                </div>
-              </div>
-              <h4 class="h3">Claude Code builds</h4>
-              <p>Each thread works in the cloud on its own branch. It runs the game and checks how the result looks.</p>
-            </li>
-            <li>
-              <div class="workflow__node" aria-hidden="true">
-                <span class="workflow__icon workflow__icon--github">
-                  <svg viewBox="0 0 100 100" focusable="false">
-                    <circle cx="50" cy="50" r="47.5" fill="#fff"/>
-                    <g fill="#1d1d1f">
-                      <path data-tail d="M41 85C25 88 25 83 20 76C17 72 13 71 15 70C19 68 23 73 25 75C31 82 35 79 42 78Z"/>
-                      <path d="M38 99V82Q38 75 43 70V59H57V70Q62 75 62 82V99Z"/>
-                      <g data-octocat>
-                        <path data-ear-left d="M25 42C23 36 22 22 26 23Q33 24 44 32Z"/>
-                        <path data-ear-right d="M75 42C77 36 78 22 74 23Q67 24 56 32Z"/>
-                        <path d="M20 49C20 33 32 26.5 50 26.5S80 33 80 49C80 66 69 72.8 50 72.8S20 66 20 49Z"/>
-                      </g>
-                    </g>
-                  </svg>
-                </span>
-                <svg class="workflow__merged" viewBox="0 0 32 32" fill="none" stroke-width="2.5">
-                  <circle cx="16" cy="16" r="14" fill="#159963" stroke="var(--paper)"/>
-                  <path d="m9.5 16 4.5 4.5 8.5-9" pathLength="1" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <h4 class="h3">GitHub checks</h4>
-              <p>GitHub Actions tests the game. Claude merges each pull request that passes.</p>
-            </li>
-          </ol>
         </div>
       </div>
     </section>
@@ -923,8 +892,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/workflow.js?v=20261224-1" defer></script>
+  <script src="assets/js/workflow.js?v=20261224-3" defer></script>
   <script src="assets/js/everest.js?v=20261222-1" defer></script>
-  <script src="assets/js/main.js?v=20261214-1" defer></script>
+  <script src="assets/js/main.js?v=20261224-3" defer></script>
 </body>
 </html>
