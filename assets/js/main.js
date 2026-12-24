@@ -109,7 +109,7 @@
      and swallows the result when it comes back. At rest (no JS, reduced
      motion) it is the unchanged official path. */
   const sparks = [...document.querySelectorAll("[data-spark]")];
-  if (sparks.length && !reduceMotion.matches && "IntersectionObserver" in window) {
+  if (sparks.length && "IntersectionObserver" in window) {
     const CX = 61.5; // centre of the mark in its 128-unit viewBox
     const CY = 59.5;
     const TAU = Math.PI * 2;
@@ -161,7 +161,10 @@
             dot: agent.querySelector(".orch__go"),
           }))
         : [];
-      return { path, panel, agents, shape: null, visible: false, amp: panel ? 1 : 0.75, rest: path.getAttribute("d") };
+      return {
+        path, panel, agents, shape: null, visible: false, amp: panel ? 1 : 0.75,
+        workflow: path.closest(".workflow"), rest: path.getAttribute("d"), time: 0,
+      };
     });
 
     const phaseOf = (el) => {
@@ -228,25 +231,27 @@
       s.path.setAttribute("d", out + "Z");
     };
 
-    let running = false;
-    const t0 = performance.now();
+    let still = reduceMotion.matches;
+    const activeSpark = (s) => s.visible && !s.workflow?.classList.contains("is-paused");
+    let running = false, previous = 0;
     const frame = (now) => {
-      if (reduceMotion.matches) {
-        living.forEach((s) => s.path.setAttribute("d", s.rest));
+      const active = living.filter(activeSpark);
+      if (still || !active.length || document.hidden) {
         running = false;
         return;
       }
-      const active = living.filter((s) => s.visible);
-      if (!active.length || document.hidden) {
-        running = false;
-        return;
+      const elapsed = Math.max(0, Math.min(now - previous, 64)) / 1000;
+      previous = now;
+      for (const s of active) {
+        s.time += elapsed;
+        draw(s, s.time);
       }
-      for (const s of active) draw(s, (now - t0) / 1000);
       requestAnimationFrame(frame);
     };
     const kick = () => {
-      if (running || document.hidden || reduceMotion.matches || !living.some((s) => s.visible)) return;
+      if (running || document.hidden || still || !living.some(activeSpark)) return;
       running = true;
+      previous = performance.now();
       requestAnimationFrame(frame);
     };
 
@@ -258,8 +263,13 @@
       kick();
     });
     living.forEach((s) => seen.observe(s.path.closest("svg")));
+    document.querySelector(".workflow")?.addEventListener("workflowmotion", kick);
     document.addEventListener("visibilitychange", kick);
-    reduceMotion.addEventListener?.("change", kick);
+    reduceMotion.addEventListener?.("change", (event) => {
+      still = event.matches;
+      if (still) living.forEach((s) => s.path.setAttribute("d", s.rest));
+      else kick();
+    });
   }
 
   /* ---------- Bot demo in the phone: a detailed walkthrough that loops ---------- */

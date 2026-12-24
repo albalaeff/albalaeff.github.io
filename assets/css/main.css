@@ -39,7 +39,6 @@
   --card: #ffffff;
   --raised: #ffffff;
   --label-ink: #004f9e;
-  --claude-ink: #b5532f;
 
   --font: -apple-system, BlinkMacSystemFont, "InterVariable", system-ui,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -65,7 +64,6 @@
     --card: #000000;
     --raised: #2c2c2e;
     --label-ink: #8cc4ff;
-    --claude-ink: #e88f6f;
   }
 }
 
@@ -2793,46 +2791,107 @@ main:has(> .section--mist:last-child) + .footer {
 
 .workflow {
   --tile: clamp(52px, 16vw, 72px);
-  --step-gap: 42px;
+  --agent: clamp(36px, 10.5vw, 56px);
+  --pair: calc(2 * var(--agent) + 12px);
   position: relative;
-  margin-top: clamp(40px, 4vw, 56px);
+  margin-top: clamp(32px, 3.6vw, 52px);
   isolation: isolate;
-}
-
-.workflow:not(.is-drawn) .workflow__graph {
-  display: none;
 }
 
 .workflow__graph {
   position: absolute;
-  top: 0;
-  left: 0;
   pointer-events: none;
   z-index: -1;
 }
 
 .workflow__feedback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  width: fit-content;
+  margin: 0 auto 34px;
+  padding-inline: 16px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--graphite);
+  background: var(--paper);
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  transition: color 240ms, box-shadow 240ms;
+}
+
+.workflow__feedback > svg {
+  width: 18px;
+  height: 18px;
+  color: var(--link);
+}
+
+.workflow__feedback.is-active {
+  color: var(--link);
+  box-shadow: inset 0 0 0 1px currentColor, 0 0 20px rgb(0 122 255 / 18%);
+}
+
+.workflow__toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin-right: -12px;
+  border: none;
+  border-radius: 50%;
+  color: var(--link);
+  background: none;
+  cursor: pointer;
+}
+
+.workflow__toggle svg {
+  width: 30px;
+  height: 30px;
+}
+
+.workflow__toggle:hover {
+  color: var(--ink);
+}
+
+.workflow__toggle[hidden],
+.workflow:not(.is-drawn) .workflow__graph,
+.workflow:not(.is-paused) .workflow__play,
+.workflow.is-paused .workflow__pause {
   display: none;
 }
 
-.workflow__title {
-  margin-top: clamp(88px, 9vw, 128px);
-  text-align: center;
-  text-wrap: balance;
+.workflow__diagram {
+  position: relative;
+}
+
+/* Static directions for the editor and browsers without canvas or JavaScript. */
+.workflow:not(.is-drawn) li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(13px + var(--pair) / 2);
+  bottom: -22px;
+  width: 10px;
+  height: 10px;
+  border: solid var(--graphite);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
 
 .workflow__steps {
   display: grid;
-  gap: var(--step-gap) 0;
+  row-gap: 36px;
 }
 
 .workflow__steps li {
   position: relative;
-  padding-left: calc(var(--tile) + 42px);
+  padding-left: calc(var(--pair) + 36px);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: calc(var(--tile) + 26px);
+  min-height: calc(var(--tile) + 32px);
 }
 
 .workflow__steps p {
@@ -2841,13 +2900,32 @@ main:has(> .section--mist:last-child) + .footer {
   text-wrap: pretty;
 }
 
-.workflow__node {
+.workflow__nodes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   position: absolute;
-  left: 22px;
+  left: 18px;
   top: 50%;
-  margin-top: calc(var(--tile) / -2);
+  width: var(--pair);
+  transform: translateY(-50%);
+}
+
+.workflow__node,
+.workflow__threads {
+  position: relative;
+  width: var(--agent);
+  height: var(--agent);
+}
+
+.workflow__node:only-child {
   width: var(--tile);
   height: var(--tile);
+}
+
+.workflow__name {
+  display: none;
 }
 
 .workflow__icon {
@@ -2894,9 +2972,8 @@ main:has(> .section--mist:last-child) + .footer {
   fill: #fdf8f3;
 }
 
-/* Claude's threads: small tiles on phones, cards with a name and progress from 880px */
 .workflow__slot {
-  --side: calc(var(--tile) * 0.52);
+  --side: calc(var(--agent) * 0.53);
   position: absolute;
   left: 50%;
   top: 50%;
@@ -2906,7 +2983,7 @@ main:has(> .section--mist:last-child) + .footer {
 }
 
 .workflow__slot:nth-child(1) { translate: -60% -62%; }
-.workflow__slot:nth-child(2) { translate: 0 62%; }
+.workflow__slot:nth-child(2) { translate: 0 60%; }
 .workflow__slot:nth-child(3) { translate: 60% -62%; }
 
 .workflow__card {
@@ -2943,20 +3020,32 @@ main:has(> .section--mist:last-child) + .footer {
   transform: scale(0);
 }
 
-/* Straight connections remain available without JavaScript. */
-.workflow:not(.is-drawn) li:not(:last-child) .workflow__node::before {
-  content: "";
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  height: calc(var(--step-gap) + 26px);
-  width: 2px;
-  background: var(--hairline);
+@media (max-width: 520px) {
+  .workflow__steps .h3 {
+    font-size: clamp(1.0625rem, 4.8vw, 1.1875rem);
+  }
+
+  .workflow__steps p {
+    font-size: 1rem;
+    line-height: 1.42;
+  }
 }
 
-@media (min-width: 880px) {
+@media (min-width: 768px) {
   .workflow {
     --tile: clamp(80px, 7.5vw, 96px);
+    --agent: clamp(68px, 7vw, 88px);
+    --pitch: clamp(172px, 15vw, 188px);
+  }
+
+  .workflow:not(.is-drawn) li:not(:last-child)::after {
+    left: calc(100% - 5px);
+    top: calc((var(--pitch) + var(--agent)) / 2 - 5px);
+    transform: rotate(-45deg);
+  }
+
+  .workflow__feedback {
+    margin-bottom: 40px;
   }
 
   .workflow__steps {
@@ -2966,77 +3055,55 @@ main:has(> .section--mist:last-child) + .footer {
 
   .workflow__steps li {
     display: block;
-    padding: calc(164px - var(--tile) / 2) clamp(10px, 1.15vw, 18px) 0;
+    padding: 0 clamp(10px, 1.15vw, 18px);
   }
 
-  .workflow__node {
-    position: relative;
-    inset: auto;
-    margin: 0 auto 56px;
-  }
-
-  .workflow__steps p {
+  .workflow__steps .h3 {
+    font-size: clamp(1.0625rem, 1.96vw, 1.3125rem);
     text-wrap: balance;
   }
 
-  .workflow:not(.is-drawn) li:not(:last-child) .workflow__node::before {
-    top: 50%;
-    width: calc(min(100vw - 2 * var(--gutter), var(--max)) / 4);
-    height: 2px;
-    z-index: -1;
+  .workflow__steps p {
+    font-size: clamp(1rem, 1.65vw, 1.0625rem);
+    text-wrap: balance;
   }
 
-  .workflow__feedback {
+  .workflow__nodes {
+    position: static;
+    transform: none;
+    width: auto;
+    height: calc(var(--pitch) + var(--agent));
+    margin-bottom: 104px;
+    flex-direction: column;
+    gap: calc(var(--pitch) - var(--agent));
+  }
+
+  .workflow__name {
     position: absolute;
-    top: 22px;
+    top: calc(100% + 16px);
     left: 50%;
-    transform: translate(-50%, -50%);
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 7px 15px;
-    border-radius: 999px;
-    font-weight: 500;
+    transform: translateX(-50%);
+    display: block;
     font-size: 0.9375rem;
-    color: var(--graphite);
-    background: var(--paper);
-    box-shadow: inset 0 0 0 1px var(--hairline);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
   }
 
-  .workflow__feedback svg {
-    width: 17px;
-    height: 17px;
-    color: var(--link);
-  }
-
-  .workflow__feedback.is-active {
-    color: var(--link);
-    box-shadow: inset 0 0 0 1px currentColor, 0 0 20px rgb(0 122 255 / 18%);
-  }
-
-  /* Keep the longer names on one line in narrow columns */
-  .workflow--claude .workflow__steps .h3 {
-    font-size: clamp(1.125rem, 2.05vw, 1.3125rem);
-  }
-
-  .workflow--claude .workflow__feedback svg,
-  .workflow--claude .workflow__feedback.is-active {
-    color: var(--claude-ink);
-  }
-
-  .workflow--claude .workflow__feedback.is-active {
-    box-shadow: inset 0 0 0 1px currentColor, 0 0 20px rgb(217 119 87 / 24%);
+  .workflow__threads .workflow__name {
+    top: calc(50% + 84px);
   }
 
   .workflow__slot {
-    --side: 46px;
-    width: clamp(122px, 13.2vw, 152px);
-    margin-left: calc(clamp(122px, 13.2vw, 152px) / -2);
+    --side: 40px;
+    --card-width: clamp(120px, 12.5vw, 144px);
+    width: var(--card-width);
+    margin-left: calc(var(--card-width) / -2);
   }
 
-  .workflow__slot:nth-child(1) { translate: 0 -60px; }
+  .workflow__slot:nth-child(1) { translate: 0 -52px; }
   .workflow__slot:nth-child(2) { translate: 0; }
-  .workflow__slot:nth-child(3) { translate: 0 60px; }
+  .workflow__slot:nth-child(3) { translate: 0 52px; }
 
   .workflow__card {
     grid-template-columns: 28px 1fr;
